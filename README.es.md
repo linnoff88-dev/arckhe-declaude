@@ -27,7 +27,7 @@ Usa --lang es en todos los comandos. No apliques ninguna corrección sin mi apro
 
 ## Qué incluye el kit
 
-Este kit te permite seguir trabajando cuando cambies de IA, por elección o por necesidad. Esto es lo que incluye.
+Este kit sirve para que tu trabajo continúe cuando cambies de IA, por elección o por necesidad. Para eso, recibes:
 
 **Un programa (`declaude.py`) que hace 3 cosas**
 
