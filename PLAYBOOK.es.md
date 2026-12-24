@@ -1,6 +1,6 @@
 # Playbook: construye Declaude desde una carpeta vacía
 
-**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.es.md) · [Guía](https://inematds.github.io/declaude/guia/es/)
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.es.md) · [Guía](https://linnoff88-dev.github.io/arckhe-declaude/guia/es/)
 
 ## Lo que vas a construir
 

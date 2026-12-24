@@ -1,6 +1,6 @@
 # Playbook: construa o Declaude da pasta vazia
 
-**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://inematds.github.io/declaude/guia/)
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://linnoff88-dev.github.io/arckhe-declaude/guia/)
 
 ## O que você vai construir
 

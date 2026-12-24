@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="../../capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Declaude — switch AI tools and keep working</title>
 <meta name="description" content="AI prices, rules, and accounts can change without warning. See which of the 7 levels you're at, how much you rely on one company, and try switching between two AI tools.">
 <meta property="og:title" content="Your AI can stop working. You can keep going.">
-<meta property="og:description" content="7 levels for using any AI tool without relying on any one of them. Free at inema.club.">
-<meta property="og:image" content="https://inematds.github.io/declaude/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/declaude/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/declaude/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/declaude/guia/es/">
+<meta property="og:description" content="7 levels for using any AI tool without relying on any one of them. Free at arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-declaude/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,18 +19,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -54,7 +55,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -67,11 +68,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -240,7 +241,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -294,7 +295,7 @@
 .c5{display:grid;gap:18px}.c5-r{display:grid;grid-template-columns:62px 1fr 78px;gap:10px;align-items:center}.c5-r u{height:12px;border-radius:9px;background:var(--amb);width:0;transition:width .7s}.c5-r u.on{width:var(--w)}.c5-r s{color:#ef4444;font-weight:700}.c5-r .ok{color:#22a35a}
 .c6{position:relative}.c6 p{display:flex;justify-content:space-between;margin:0}.c6 .c6-t{border-top:1px solid var(--line);padding-top:8px;font-weight:800;color:#ef4444}.c6 .c6-c{justify-content:flex-end;color:#22a35a}.c6-s{justify-self:center;border:3px solid #ef4444;color:#ef4444;border-radius:8px;padding:4px 14px;font-weight:800;transform:rotate(-4deg)}
 .c7{display:grid;gap:8px}.c7 span{border-left:4px solid var(--line);padding:8px 12px}.c7 .on{border-color:var(--sky)}.c7 .c7-v.on{border-color:var(--amb)}.c7 .c7-b.on{background:#22a35a;color:#fff;border-radius:8px;font-weight:700;border-color:#22a35a}
-.teste{margin-top:48px;border:2px solid var(--amb);border-radius:18px;padding:24px;scroll-margin-top:90px}.t-q{display:grid;gap:10px;margin:16px 0}.t-q label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px}.t-q input{width:22px;height:22px;flex:none;accent-color:#E2A23B}.t-r p{font-size:1.1rem;margin:0}
+.teste{margin-top:48px;border:2px solid var(--amb);border-radius:18px;padding:24px;scroll-margin-top:90px}.t-q{display:grid;gap:10px;margin:16px 0}.t-q label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px}.t-q input{width:22px;height:22px;flex:none;accent-color:#6C67BD}.t-r p{font-size:1.1rem;margin:0}
 .c1,.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.c1 i{overflow-wrap:anywhere}@media(max-width:400px){.c1-n,.c1-p,.c3>div{padding:9px}.c1-p i{padding:5px 6px;font-size:.84rem}}
 </style>
 </head>
@@ -303,9 +304,7 @@
   <span class="marca">
     <a class="logo" href="#top">🔌 Declaude</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections"><a href="#jeitos">7 levels</a><a href="#teste">Test</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
@@ -328,8 +327,8 @@
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">What this kit is for</p>
 <p class="frase"><strong>You want to switch AIs when you need to without losing what you’ve built.</strong> This free kit gives you three things:</p>
-<ul class="tres-j"><li>the test: seven questions that show which level you’re stuck on;</li><li>the mission: a short task that takes you through all 7 levels with two real AI tools;</li><li>the path: free INEMA kits to help you move up from each level.</li></ul>
-<p class="mut">The idea came out of a loss. When the ChatGPT account of INEMA’s Nei Maldaner was deactivated, he lost access to four years of conversations. His projects were saved in their own folders, so he could keep working on them.</p>
+<ul class="tres-j"><li>the test: seven questions that show which level you’re stuck on;</li><li>the mission: a short task that takes you through all 7 levels with two real AI tools;</li><li>the path: free ARCKHÉ AI kits to help you move up from each level.</li></ul>
+<p class="mut">The idea came out of a loss. When the ChatGPT account of ARCKHÉ AI’s Nei Maldaner was deactivated, he lost access to four years of conversations. His projects were saved in their own folders, so he could keep working on them.</p>
 <p class="analogia"><b>Like in everyday life:</b> AI is one tool in your workshop. You can swap it out. The workshop, the tools, and the customers are yours.</p>
 </div></div></section>
 
@@ -342,41 +341,41 @@
 <section id="passos"><div class="wrap"><figure class="largo topo-sec"><img alt="The 7 levels of Declaude" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure><hr class="risco"/>
 <p class="kicker">How it works</p><h2>From testing to switching in 5 steps</h2><p class="sub">You handle the first and last steps. The program and the AIs handle the rest.</p><div class="passos"><article class="passo"><header><span class="n">1</span><h3>You find out where you're stuck</h3></header><div class="quem"><span class="tag">You</span><p>Answer seven questions, one per level. Say yes only if you've already done it.</p></div><p class="porque"><span>Why</span> Start at the first level you haven't completed. That level is different for everyone.</p></article><article class="passo"><header><span class="n">2</span><h3>Two AIs do the same task</h3></header><div class="quem"><span class="tag prog">The program</span><p>Gives both AIs the same prompt: read the messages from a cake shop and put together the final order list.</p></div><div class="quem"><span class="tag ia">The AI</span><p>Each AI answers without seeing the other's response.</p></div><p class="porque"><span>Why</span> The messages include one order that changed and another that was canceled. The correct answer is already saved, so you can check the results without guessing.</p></article><article class="passo"><header><span class="n">3</span><h3>One AI goes down and the other takes over</h3></header><div class="quem"><span class="tag prog">The program</span><p>Simulates an outage for the first AI and sends the prompt to the second.</p></div><p class="porque"><span>Why</span> A test lets you see what happens before your work is due.</p></article><article class="passo"><header><span class="n">4</span><h3>The program adds an error on purpose</h3></header><div class="quem"><span class="tag prog">The program</span><p>Adds 10 to the total and shows the list to the other AI.</p></div><div class="quem"><span class="tag ia">The AI</span><p>It must approve the correct list and reject the one with the error. Then it suggests a fix.</p></div><p class="porque"><span>Why</span> A good reviewer catches errors.</p></article><article class="passo"><header><span class="n">5</span><h3>You decide</h3></header><div class="quem"><span class="tag">You</span><p>Read the proposal after it's been tested and say yes or no.</p></div><p class="porque"><span>Why</span> You stay in control when you can keep working with any AI.</p></article></div></div></section>
 
-<section id="jeitos"><div class="wrap"><p class="kicker">The 7 levels</p><h2>From owning your files to approving the fixes</h2><p class="sub">Each level builds on the last. The labels link to free INEMA kits that help you reach each level.</p>
+<section id="jeitos"><div class="wrap"><p class="kicker">The 7 levels</p><h2>From owning your files to approving the fixes</h2><p class="sub">Each level builds on the last. The labels link to free ARCKHÉ AI kits that help you reach each level.</p>
 <div class="jeitos-l"><article class="jeito-l" id="n1">
 <div class="scan" data-cena="4"><div class="ctl"><span>Your account goes away. Your files stay.</span><button data-btn="" type="button">Pause</button></div><div class="c1"><div class="c1-n"><b>Your account</b><span data-at="2" class="c1-x">deactivated</span></div><div class="c1-p"><i data-at="1">conversations</i><i data-at="1">instructions</i><i data-at="1">projects</i><b data-at="3">Everything in your folder still opens</b></div></div></div>
 <div class="jl-txt"><p class="num">Level 1</p><h3>Own data</h3><p class="bom">You can open what matters without your account.</p><p>Keep your conversations, instructions, and projects in your own folders, with a backup somewhere else. In the mission, you save the prompt, the data, and every response as files on your computer.</p><p class="analogia">Like in everyday life: If a social media site shuts down, the photo you printed and put in a drawer is still yours.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/plano-b-da-ia/guia/en/" target="_blank" rel="noopener">plano-b-da-ia</a></li><li><a href="https://inematds.github.io/protegendo-seus-repos/guia/en/" target="_blank" rel="noopener">protegendo-seus-repos</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">plano-b-da-ia</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">protegendo-seus-repos</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n2">
 <div class="scan" data-cena="5"><div class="ctl"><span>One place to send prompts</span><button data-btn="" type="button">Pause</button></div><div class="c2"><div class="c2-p">Put together the order list</div><div class="c2-f" data-at="1"></div><div class="c2-m"><span data-at="1">Claude</span><span data-at="2">Codex</span><span data-at="3">another AI</span></div><p data-at="4">Same prompt. Different AI.</p></div></div>
 <div class="jl-txt"><p class="num">Level 2</p><h3>Independent interfaces</h3><p class="bom">You always send prompts from the same place.</p><p>An interface is where you send the prompt. If it only works with one AI, switching AIs means switching tools. In the mission, the same command works with both AIs.</p><p class="analogia">Like in everyday life: You can plug a different appliance into the same wall outlet.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/opencode-distri/guia/en/" target="_blank" rel="noopener">opencode-distri</a></li><li><a href="https://inematds.github.io/sala-multiplayer/guia/en/" target="_blank" rel="noopener">sala-multiplayer</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">opencode-distri</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">sala-multiplayer</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n3">
 <div class="scan" data-cena="5"><div class="ctl"><span>Two AIs do the same math</span><button data-btn="" type="button">Pause</button></div><div class="c3"><div><b>Claude</b><i data-at="1">Ana 100</i><i data-at="1">Bruno 130</i><i data-at="1">Davi 120</i><em data-at="3">total 350</em></div><div><b>Codex</b><i data-at="2">Ana 100</i><i data-at="2">Bruno 130</i><i data-at="2">Davi 120</i><em data-at="3">total 350</em></div><p data-at="4">Both match the answer key</p></div></div>
 <div class="jl-txt"><p class="num">Level 3</p><h3>Diversified inference</h3><p class="bom">More than one AI can handle your task.</p><p>Inference is how an AI works out its answer. Give the same task to AIs from two different companies. Check both results against the correct answer so you know each one can do the job.</p><p class="analogia">Like in everyday life: You try flour from two suppliers in your recipe to make sure both work.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/en/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/ia-privada-3-niveis/guia/en/" target="_blank" rel="noopener">ia-privada-3-niveis</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">ia-privada-3-niveis</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n4">
 <div class="scan" data-cena="5"><div class="ctl"><span>You own the instructions file</span><button data-btn="" type="button">Pause</button></div><div class="c4"><div class="c4-d"><b>Your instructions file</b><i data-at="1">one order per customer</i><i data-at="2">use the latest version</i><i data-at="3">skip customers who canceled</i></div><div class="c4-l"><span data-at="4">Claude reads it</span><span data-at="4">Codex reads it</span></div></div></div>
 <div class="jl-txt"><p class="num">Level 4</p><h3>Own agents</h3><p class="bom">You own the instructions, and another AI can read them.</p><p>An agent is an AI that follows instructions to do a job. If you keep the instructions inside a service, that service controls the agent. Save them in a text file and you can take the agent with you.</p><p class="analogia">Like in everyday life: Once you write a recipe in your notebook, anyone can follow it.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/agente-claude-codex/guia/en/" target="_blank" rel="noopener">agente-claude-codex</a></li><li><a href="https://inematds.github.io/ia-mesmo-padrao/guia/en/" target="_blank" rel="noopener">ia-mesmo-padrao</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">agente-claude-codex</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">ia-mesmo-padrao</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n5">
 <div class="scan" data-cena="5"><div class="ctl"><span>One stops. The other takes over.</span><button data-btn="" type="button">Pause</button></div><div class="c5"><div class="c5-r"><b>Claude</b><u data-at="1" style="--w:45%"></u><s data-at="2">stopped</s></div><div class="c5-r"><b>Codex</b><u data-at="3" style="--w:100%"></u><s class="ok" data-at="4">finished</s></div></div></div>
 <div class="jl-txt"><p class="num">Level 5</p><h3>Independent orchestration</h3><p class="bom">If one AI stops, the other takes over.</p><p>Orchestration means deciding who does what and in what order. Your own program makes those decisions. In the mission, it simulates an outage for the first AI and passes the prompt to the second.</p><p class="analogia">Like in everyday life: A building’s backup generator kicks in when the power goes out.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/en/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/painel-agentes/guia/en/" target="_blank" rel="noopener">painel-agentes</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">painel-agentes</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n6">
 <div class="scan" data-cena="5"><div class="ctl"><span>The planted error</span><button data-btn="" type="button">Pause</button></div><div class="c6"><p><span>Ana</span><span>100</span></p><p><span>Bruno</span><span>130</span></p><p><span>Davi</span><span>120</span></p><p class="c6-t" data-at="1"><span>Total</span><span>360</span></p><p class="c6-c" data-at="2">100 + 130 + 120 = 350</p><div class="c6-s" data-at="3">FAILED</div></div></div>
 <div class="jl-txt"><p class="num">Level 6</p><h3>Independent auditing</h3><p class="bom">Someone else checks the work.</p><p>Another AI, from a different company, does the math again. The program plants an error to see if the other AI catches it.</p><p class="analogia">Like in everyday life: An outside accountant checks the totals after someone else closes out the register.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/revisao-cruzada/guia/en/" target="_blank" rel="noopener">revisao-cruzada</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">revisao-cruzada</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n7">
 <div class="scan" data-cena="6"><div class="ctl"><span>The fix waits for your approval</span><button data-btn="" type="button">Pause</button></div><div class="c7"><span data-at="1">The AI proposes a fix</span><span data-at="2">The program tests it</span><span class="c7-v" data-at="3">Pending your approval</span><span class="c7-b" data-at="4">You approve</span><span data-at="5">Applied</span></div></div>
 <div class="jl-txt"><p class="num">Level 7</p><h3>Supervised self-correction</h3><p class="bom">The AI prepares the fix. You approve it.</p><p>The AI proposes a fix and the program tests it. The fix stays pending until you approve it.</p><p class="analogia">Like in everyday life: A mechanic shows you the part and tells you the price before replacing it.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/agente-que-aprende/guia/en/" target="_blank" rel="noopener">agente-que-aprende</a></li><li><a href="https://inematds.github.io/loop-r/guia/en/" target="_blank" rel="noopener">loop-r</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">agente-que-aprende</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">loop-r</a></li></ul></div>
 </article></div>
 <div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Where you’re stuck</th><th>How you know you’ve moved on</th></tr></thead><tbody><tr><th>N1 · Own data</th><td>you lose your history when your account closes</td><td>your files open offline</td></tr><tr><th>N2 · Independent interfaces</th><td>you have to change tools to switch AIs</td><td>you can send the same prompt to both AIs</td></tr><tr><th>N3 · Diversified inference</th><td>you’ve only used one AI</td><td>both AIs get the same task right</td></tr><tr><th>N4 · Own agents</th><td>the agent lives inside the service</td><td>both AIs follow the same instructions file</td></tr><tr><th>N5 · Independent orchestration</th><td>the work stops when the AI goes down</td><td>the second AI finishes the job</td></tr><tr><th>N6 · Independent auditing</th><td>the AI grades its own work</td><td>the other AI catches the planted error</td></tr><tr><th>N7 · Supervised self-correction</th><td>the AI makes changes without asking</td><td>the fix waits for your approval</td></tr></tbody></table></div>
 <div class="teste" id="teste"><h3>Where are you stuck? Check only what you’ve actually done.</h3><div class="t-q"><label><input type="checkbox" data-q="0"/><span><b>N1</b> If your AI account disappeared today, could you open the conversations, instructions, and projects that matter on your computer?</span></label><label><input type="checkbox" data-q="1"/><span><b>N2</b> Can you send prompts from the same place when you switch AIs?</span></label><label><input type="checkbox" data-q="2"/><span><b>N3</b> This month, have you given the same task to AIs from two different companies and checked both results?</span></label><label><input type="checkbox" data-q="3"/><span><b>N4</b> Do you keep your agent instructions in your own text files that another AI can follow?</span></label><label><input type="checkbox" data-q="4"/><span><b>N5</b> If one AI stops halfway through, does another take over automatically?</span></label><label><input type="checkbox" data-q="5"/><span><b>N6</b> Does another AI from a different company or a program you own check your AI’s work?</span></label><label><input type="checkbox" data-q="6"/><span><b>N7</b> When an error comes up, does the system propose a fix, test it, and wait for your approval?</span></label></div><div class="t-r" aria-live="polite"><p data-res="0"><b>You’re at level 0 of 7.</b> Your next level is own data. Export anything that’s only in your account. Save it to your own folder and keep a backup somewhere else.</p><p data-res="1" hidden><b>You’re at level 1 of 7.</b> Your next level is independent interfaces. Try one of your tasks in a tool that supports more than one AI.</p><p data-res="2" hidden><b>You’re at level 2 of 7.</b> Your next level is diversified inference. Run the kit’s mission with two AIs.</p><p data-res="3" hidden><b>You’re at level 3 of 7.</b> Your next level is own agents. Move the instructions from the service to a text file.</p><p data-res="4" hidden><b>You’re at level 4 of 7.</b> Your next level is independent orchestration. Run the mission, stop one AI, and watch the other take over.</p><p data-res="5" hidden><b>You’re at level 5 of 7.</b> Your next level is independent auditing. Plant an error and have another AI check the work.</p><p data-res="6" hidden><b>You’re at level 6 of 7.</b> Your next level is supervised self-correction. Pick an error that keeps coming up. Set up a check that catches it before the work goes out and waits for your approval before applying a fix.</p><p data-res="7" hidden><b>You’re at level 7 of 7.</b> Run the mission again every month. Accounts, prices, and rules change.</p></div><p class="mut">Levels count in order. If you skip a level, the ones above it don’t count yet. Your choices stay on this page.</p></div></div></section>
@@ -408,7 +407,7 @@
 <section id="comecar"><div class="wrap"><div class="col"><p class="kicker">In practice</p><h2>Paste this prompt into your AI</h2>
 <ol class="tres"><li><p>Open Claude Code or Codex in one of your folders. These are separate programs. Using Claude or ChatGPT in your browser isn't enough to run the mission.</p></li><li><p>Paste the prompt. The AI explains the kit, asks 7 questions, and shows you the simulated mission.</p></li><li><p>Say yes to run the real mission, then read what each level proved.</p></li></ol>
 <div class="pedido"><div class="pedido-barra"><p>This prompt is for the AI. Just copy it.</p><button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button></div>
-<pre id="pedidoTxt">Read the https://github.com/inematds/declaude repository (README and declaude.py). Explain in plain language what it tests and what it doesn't prove. Don't change anything yet.
+<pre id="pedidoTxt">Read the https://github.com/linnoff88-dev/arckhe-declaude repository (README and declaude.py). Explain in plain language what it tests and what it doesn't prove. Don't change anything yet.
 After I say yes:
 1. Download the kit to one of my folders and run the tests.
 2. Ask me the 7 assessment questions one at a time. Tell me where I'm stuck and what to do next.
@@ -417,7 +416,7 @@ After I say yes:
 5. Help me pick a small task of my own that uses no customer data. Create it in tarefas/ with the correct answer, which I will check.
 Add --lang en to every declaude.py command. Don't apply any fixes without my approval, and never publish my files.</pre></div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
-<div class="cartoes3"><div class="bloco"><h3>Want to see how it works without installing anything?</h3><p class="mut">Take the <a href="#teste">7-question test</a> right here.</p></div><div class="bloco"><h3>Where can I download it?</h3><p class="mut">There's no installer. You can find the project files in the public repository at <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">github.com/inematds/declaude</a>.</p></div><div class="bloco"><h3>Looking for technical details?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/declaude/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div></div>
+<div class="cartoes3"><div class="bloco"><h3>Want to see how it works without installing anything?</h3><p class="mut">Take the <a href="#teste">7-question test</a> right here.</p></div><div class="bloco"><h3>Where can I download it?</h3><p class="mut">There's no installer. You can find the project files in the public repository at <a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-declaude</a>.</p></div><div class="bloco"><h3>Looking for technical details?</h3><p class="mut">The commands and files are in the <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div></div>
 </div></div></section>
 
 <section id="video" data-gv-secao hidden><div class="wrap"><p class="kicker">Videos</p><h2>See the project in action</h2>
@@ -437,14 +436,14 @@ Add --lang en to every declaude.py command. Don't apply any fixes without my app
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Questions</p><h2>Questions before you start</h2><div class="faq">
 <details><summary>Do I need to know how to code?</summary><p>No. The test runs on this page. For the mission, your AI handles installation and runs the kit with your approval each time.</p></details>
 <details><summary>Does it cost anything?</summary><p>The kit is free and open. The real mission counts toward the usage limits of the plans you already have. Simulation mode uses none of your quota.</p></details>
-<details><summary>Is this related to other projects called Declaude?</summary><p>No. Other projects use the same name, and some help people move away from Claude. This one is from INEMA and keeps Claude as an option. It has no ties to Anthropic or OpenAI.</p></details>
+<details><summary>Is this related to other projects called Declaude?</summary><p>No. Other projects use the same name, and some help people move away from Claude. This one is from ARCKHÉ AI and keeps Claude as an option. It has no ties to Anthropic or OpenAI.</p></details>
 <details><summary>Will my files be sent to the AIs?</summary><p>The AIs receive what’s in the task: the prompt and the data. During review and fixes, one AI’s response is also shared with the other. Start without any client data.</p></details>
 <details><summary>Can I use another AI?</summary><p>Yes, if it has a program that takes text in and returns text. Add a line to the list of AIs. We only measured Claude and Codex.</p></details>
 <details><summary>Do I need to reach level 7?</summary><p>No. Level 1 already prevents the worst loss. Move up a level when you need to.</p></details>
 </div></div></div></section>
 
-<section class="fecho"><div class="wrap"><h2>If your AI stops working tomorrow, what still works?</h2><p>Declaude is free at inema.club, right on the web.</p><div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">The kit on GitHub</a> · <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a> · <a href="https://inematds.github.io/roadmap2027/guia/en/" target="_blank" rel="noopener">Roadmap 2027</a></p></div></section>
+<section class="fecho"><div class="wrap"><h2>If your AI stops working tomorrow, what still works?</h2><p>Declaude is free at arckhe, right on the web.</p><div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+<p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">The kit on GitHub</a> · <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">Build it from scratch (playbook)</a> · <a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/" target="_blank" rel="noopener">Roadmap 2027</a></p></div></section>
 <script>
 (function(){var q=[].slice.call(document.querySelectorAll('#teste [data-q]')),r=[].slice.call(document.querySelectorAll('#teste [data-res]'));
 function v(){var n=0;while(n<q.length&&q[n].checked)n++;r.forEach(function(p){p.hidden=+p.dataset.res!==n})}q.forEach(function(c){c.addEventListener('change',v)});v()})();
@@ -454,9 +453,9 @@ function v(){var n=0;while(n<q.length&&q[n].checked)n++;r.forEach(function(p){p.
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Declaude · an INEMA kit</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">GitHub</a>
+    <span>Declaude · an ARCKHÉ AI kit</span>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>

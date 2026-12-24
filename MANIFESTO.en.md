@@ -1,6 +1,6 @@
 # #declaude — AI Independence Roadmap 2027
 
-*By Nei Maldaner, INEMA. December 24, 2026.*
+*By Nei Maldaner, ARCKHÉ AI. December 24, 2026.*
 
 In recent days, many users and developers have expressed frustration with Anthropic over increasing restrictions, blocked research, and limitations imposed on its AI models.
 
@@ -10,7 +10,7 @@ My ChatGPT account was disabled, and I lost four years of conversations. Fortuna
 
 This reinforces the urgent need to move toward an independent architecture. We should be able to change models and providers without losing our knowledge, projects, workflows, or freedom to build.
 
-This is precisely why we are developing the INEMA Roadmap 2027, a vision for technological independence based on seven levels:
+This is precisely why we are developing the ARCKHÉ AI Roadmap 2027, a vision for technological independence based on seven levels:
 
 - **N1** — Own data
 - **N2** — Independent interfaces

@@ -1,6 +1,6 @@
 # #declaude — Hoja de ruta 2027 para la independencia en IA
 
-*Por Nei Maldaner, INEMA. 24 de diciembre de 2026.*
+*Por Nei Maldaner, ARCKHÉ AI. 24 de diciembre de 2026.*
 
 En los últimos días, muchos usuarios y desarrolladores han expresado su frustración con Anthropic por el aumento de las restricciones, el bloqueo de la investigación y los límites impuestos a los modelos de IA.
 
@@ -10,7 +10,7 @@ Desactivaron mi cuenta de ChatGPT y perdí cuatro años de conversaciones. Por s
 
 Esto refuerza la urgencia de avanzar hacia una arquitectura independiente. Debemos poder cambiar de modelo y de proveedor sin perder nuestro conocimiento, nuestros proyectos, nuestros flujos de trabajo ni la libertad de construir.
 
-Por eso estamos desarrollando la Hoja de ruta 2027 de INEMA, una visión de independencia tecnológica en siete niveles:
+Por eso estamos desarrollando la Hoja de ruta 2027 de ARCKHÉ AI, una visión de independencia tecnológica en siete niveles:
 
 - **N1** — Datos propios
 - **N2** — Interfaces independientes

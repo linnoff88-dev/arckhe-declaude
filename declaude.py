@@ -148,7 +148,7 @@ def cmd_nota(a):
     print(t("nota_kits", a.lang))
     sufixo = "" if a.lang == "pt" else a.lang + "/"
     for k in alvo["kits"]:
-        print("  https://inematds.github.io/%s/guia/%s" % (k, sufixo))
+        print("  https://linnoff88-dev.github.io/arckhe-declaude/%s/guia/%s" % (k, sufixo))
     return 0
 
 

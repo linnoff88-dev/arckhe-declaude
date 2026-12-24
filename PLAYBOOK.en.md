@@ -1,6 +1,6 @@
 # Playbook: Build Declaude from an empty folder
 
-**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.en.md) · [Guide](https://inematds.github.io/declaude/guia/en/)
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.en.md) · [Guide](https://linnoff88-dev.github.io/arckhe-declaude/guia/en/)
 
 ## What you’ll build
 

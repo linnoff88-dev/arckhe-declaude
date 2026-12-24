@@ -1,6 +1,6 @@
 # Declaude
 
-[![Declaude: troque de IA, o trabalho continua](guia/assets/banner.jpg)](https://inematds.github.io/declaude/guia/)
+[![Declaude: troque de IA, o trabalho continua](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-declaude/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Preço, regra e conta de IA mudam sem pedir a sua opinião. O Declaude é um kit
 
 ## 📖 Guia de uso
 
-Guia completo, com o teste de 7 perguntas: **https://inematds.github.io/declaude/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · O texto que deu origem: **[MANIFESTO.md](MANIFESTO.md)**
+Guia completo, com o teste de 7 perguntas: **https://linnoff88-dev.github.io/arckhe-declaude/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · O texto que deu origem: **[MANIFESTO.md](MANIFESTO.md)**
 
 ## Peça para a sua IA fazer com você
 
 ```
-Leia o repositório https://github.com/inematds/declaude (README e declaude.py). Me explique em linguagem simples o que ele testa e o que ele não prova. Não mude nada ainda.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-declaude (README e declaude.py). Me explique em linguagem simples o que ele testa e o que ele não prova. Não mude nada ainda.
 Depois do meu sim:
 1. Baixe o kit numa pasta minha e rode os testes.
 2. Me faça as 7 perguntas da nota, uma por vez, e diga onde estou preso e qual é o próximo passo.
@@ -48,15 +48,15 @@ Este kit serve para o seu trabalho continuar quando você trocar de IA, por esco
 
 ## Os 7 níveis e os kits que ajudam
 
-| Nível | O que a missão prova | Kits grátis do INEMA |
+| Nível | O que a missão prova | Kits grátis do ARCKHÉ AI |
 |---|---|---|
-| N1 Dados próprios | pedido, dados e respostas ficam em arquivos seus | [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia), [protegendo-seus-repos](https://github.com/inematds/protegendo-seus-repos) |
-| N2 Interfaces independentes | o mesmo comando chama as duas IAs | [opencode-distri](https://github.com/inematds/opencode-distri), [sala-multiplayer](https://github.com/inematds/sala-multiplayer) |
-| N3 Inferência diversificada | as duas acertam a mesma tarefa | [ia-com-rota-reserva](https://github.com/inematds/ia-com-rota-reserva), [ia-privada-3-niveis](https://github.com/inematds/ia-privada-3-niveis) |
-| N4 Agentes próprios | as duas seguem o mesmo arquivo de instruções | [agente-claude-codex](https://github.com/inematds/agente-claude-codex), [ia-mesmo-padrao](https://github.com/inematds/ia-mesmo-padrao) |
-| N5 Orquestração independente | uma cai e a próxima da fila entrega | [ia-com-rota-reserva](https://github.com/inematds/ia-com-rota-reserva), [painel-agentes](https://github.com/inematds/painel-agentes) |
-| N6 Auditoria independente | outra IA aprova o certo e pega o erro plantado | [revisao-cruzada](https://github.com/inematds/revisao-cruzada) |
-| N7 Autocorreção supervisionada | o conserto é testado e espera o seu sim | [agente-que-aprende](https://github.com/inematds/agente-que-aprende), [loop-r](https://github.com/inematds/loop-r) |
+| N1 Dados próprios | pedido, dados e respostas ficam em arquivos seus | [plano-b-da-ia](https://github.com/linnoff88-dev/arckhe-plano-b-da-ia), [protegendo-seus-repos](https://github.com/linnoff88-dev/arckhe-protegendo-seus-repos) |
+| N2 Interfaces independentes | o mesmo comando chama as duas IAs | [opencode-distri](https://github.com/linnoff88-dev/arckhe-opencode-distri), [sala-multiplayer](https://github.com/linnoff88-dev/arckhe-sala-multiplayer) |
+| N3 Inferência diversificada | as duas acertam a mesma tarefa | [ia-com-rota-reserva](https://github.com/linnoff88-dev/arckhe-ia-com-rota-reserva), [ia-privada-3-niveis](https://github.com/linnoff88-dev/arckhe-ia-privada-3-niveis) |
+| N4 Agentes próprios | as duas seguem o mesmo arquivo de instruções | [agente-claude-codex](https://github.com/linnoff88-dev/arckhe-agente-claude-codex), [ia-mesmo-padrao](https://github.com/linnoff88-dev/arckhe-ia-mesmo-padrao) |
+| N5 Orquestração independente | uma cai e a próxima da fila entrega | [ia-com-rota-reserva](https://github.com/linnoff88-dev/arckhe-ia-com-rota-reserva), [painel-agentes](https://github.com/linnoff88-dev/arckhe-painel-agentes) |
+| N6 Auditoria independente | outra IA aprova o certo e pega o erro plantado | [revisao-cruzada](https://github.com/linnoff88-dev/arckhe-revisao-cruzada) |
+| N7 Autocorreção supervisionada | o conserto é testado e espera o seu sim | [agente-que-aprende](https://github.com/linnoff88-dev/arckhe-agente-que-aprende), [loop-r](https://github.com/linnoff88-dev/arckhe-loop-r) |
 
 ---
 
@@ -65,7 +65,7 @@ Este kit serve para o seu trabalho continuar quando você trocar de IA, por esco
 Só biblioteca padrão do Python 3.9+. Testado em Linux com Python 3.12 (24/12/2026); macOS e Windows não foram testados.
 
 ```bash
-git clone https://github.com/inematds/declaude
+git clone https://github.com/linnoff88-dev/arckhe-declaude
 cd declaude
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 declaude.py nota
@@ -106,6 +106,6 @@ Em 24/12/2026, 5 missões reais (4 em português, 1 em inglês) com Claude Code 
 
 ## Sobre o nome
 
-Há outros projetos chamados Declaude, alguns feitos para sair do Claude. Este é do INEMA, mantém o Claude como uma das opções e não tem ligação com eles, com a Anthropic nem com a OpenAI. Nada aqui contorna bloqueio, limite ou regra de conta.
+Há outros projetos chamados Declaude, alguns feitos para sair do Claude. Este é do ARCKHÉ AI, mantém o Claude como uma das opções e não tem ligação com eles, com a Anthropic nem com a OpenAI. Nada aqui contorna bloqueio, limite ou regra de conta.
 
 Licença MIT.

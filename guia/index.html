@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="../capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Declaude — troque de IA e o seu trabalho continua</title>
 <meta name="description" content="Preço, regra e conta de IA mudam sem avisar você. Veja em qual dos 7 níveis você está preso a uma empresa só e teste a troca com duas IAs.">
 <meta property="og:title" content="Sua IA pode parar. Seu trabalho não precisa.">
-<meta property="og:description" content="7 níveis para usar qualquer IA sem depender de nenhuma. Grátis no inema.club.">
-<meta property="og:image" content="https://inematds.github.io/declaude/guia/assets/banner.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/declaude/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/declaude/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/declaude/guia/es/">
+<meta property="og:description" content="7 níveis para usar qualquer IA sem depender de nenhuma. Grátis no arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-declaude/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-declaude/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,18 +19,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -54,7 +55,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -67,11 +68,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -240,7 +241,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -294,7 +295,7 @@
 .c5{display:grid;gap:18px}.c5-r{display:grid;grid-template-columns:62px 1fr 78px;gap:10px;align-items:center}.c5-r u{height:12px;border-radius:9px;background:var(--amb);width:0;transition:width .7s}.c5-r u.on{width:var(--w)}.c5-r s{color:#ef4444;font-weight:700}.c5-r .ok{color:#22a35a}
 .c6{position:relative}.c6 p{display:flex;justify-content:space-between;margin:0}.c6 .c6-t{border-top:1px solid var(--line);padding-top:8px;font-weight:800;color:#ef4444}.c6 .c6-c{justify-content:flex-end;color:#22a35a}.c6-s{justify-self:center;border:3px solid #ef4444;color:#ef4444;border-radius:8px;padding:4px 14px;font-weight:800;transform:rotate(-4deg)}
 .c7{display:grid;gap:8px}.c7 span{border-left:4px solid var(--line);padding:8px 12px}.c7 .on{border-color:var(--sky)}.c7 .c7-v.on{border-color:var(--amb)}.c7 .c7-b.on{background:#22a35a;color:#fff;border-radius:8px;font-weight:700;border-color:#22a35a}
-.teste{margin-top:48px;border:2px solid var(--amb);border-radius:18px;padding:24px;scroll-margin-top:90px}.t-q{display:grid;gap:10px;margin:16px 0}.t-q label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px}.t-q input{width:22px;height:22px;flex:none;accent-color:#E2A23B}.t-r p{font-size:1.1rem;margin:0}
+.teste{margin-top:48px;border:2px solid var(--amb);border-radius:18px;padding:24px;scroll-margin-top:90px}.t-q{display:grid;gap:10px;margin:16px 0}.t-q label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px}.t-q input{width:22px;height:22px;flex:none;accent-color:#6C67BD}.t-r p{font-size:1.1rem;margin:0}
 .c1,.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.c1 i{overflow-wrap:anywhere}@media(max-width:400px){.c1-n,.c1-p,.c3>div{padding:9px}.c1-p i{padding:5px 6px;font-size:.84rem}}
 </style>
 </head>
@@ -303,9 +304,7 @@
   <span class="marca">
     <a class="logo" href="#top">🔌 Declaude</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Seções"><a href="#jeitos">7 níveis</a><a href="#teste">Teste</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
   <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
@@ -327,8 +326,8 @@
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">Para que serve este kit</p>
 <p class="frase"><strong>Você quer trocar de IA quando precisar, sem perder o que já construiu.</strong> Este kit gratuito traz três coisas:</p>
-<ul class="tres-j"><li>o teste: sete perguntas que mostram o degrau onde você está preso;</li><li>a missão: uma tarefa pequena que passa pelos 7 níveis com duas IAs de verdade;</li><li>o caminho: para cada nível, os kits grátis do INEMA que ajudam a subir.</li></ul>
-<p class="mut">A ideia nasceu de uma perda. A conta do ChatGPT de Nei Maldaner, do INEMA, foi desativada, e quatro anos de conversas ficaram lá. Os projetos estavam em pastas próprias e continuaram.</p>
+<ul class="tres-j"><li>o teste: sete perguntas que mostram o degrau onde você está preso;</li><li>a missão: uma tarefa pequena que passa pelos 7 níveis com duas IAs de verdade;</li><li>o caminho: para cada nível, os kits grátis do ARCKHÉ AI que ajudam a subir.</li></ul>
+<p class="mut">A ideia nasceu de uma perda. A conta do ChatGPT de Nei Maldaner, do ARCKHÉ AI, foi desativada, e quatro anos de conversas ficaram lá. Os projetos estavam em pastas próprias e continuaram.</p>
 <p class="analogia"><b>Como no dia a dia:</b> a IA é uma peça da oficina. Peça se troca. A oficina, as ferramentas e os clientes são seus.</p>
 </div></div></section>
 <section id="quem"><div class="wrap"><p class="kicker">Para quem</p><h2>É para você se…</h2><div class="publicos">
@@ -338,41 +337,41 @@
 </div></div></section>
 <section id="passos"><div class="wrap"><figure class="largo topo-sec"><img alt="Os 7 níveis do Declaude" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure><hr class="risco"/>
 <p class="kicker">Como funciona</p><h2>Do teste à troca, em 5 passos</h2><p class="sub">Você faz o primeiro e o último. O programa e as IAs fazem o meio.</p><div class="passos"><article class="passo"><header><span class="n">1</span><h3>Você descobre onde está preso</h3></header><div class="quem"><span class="tag">Você</span><p>Responde sete perguntas, uma por nível. Só vale sim para o que já fez.</p></div><p class="porque"><span>Por quê</span> O degrau que falta é por onde começar, e ele é diferente para cada pessoa.</p></article><article class="passo"><header><span class="n">2</span><h3>Duas IAs fazem a mesma tarefa</h3></header><div class="quem"><span class="tag prog">O programa</span><p>Entrega o mesmo pedido às duas: ler as mensagens de uma loja de bolos e montar a lista final.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Cada uma responde sem ver a outra.</p></div><p class="porque"><span>Por quê</span> As mensagens têm pedido trocado e pedido cancelado. A resposta certa já está guardada, então ninguém precisa confiar no “acho que ficou bom”.</p></article><article class="passo"><header><span class="n">3</span><h3>Uma cai e a outra assume</h3></header><div class="quem"><span class="tag prog">O programa</span><p>Finge que a primeira IA saiu do ar e passa o pedido para a segunda.</p></div><p class="porque"><span>Por quê</span> É melhor ver isso num teste do que no dia da entrega.</p></article><article class="passo"><header><span class="n">4</span><h3>Um erro é plantado de propósito</h3></header><div class="quem"><span class="tag prog">O programa</span><p>Soma 10 no total e mostra a lista para a IA que não fez o trabalho.</p></div><div class="quem"><span class="tag ia">A IA</span><p>Tem que aprovar a lista certa e reprovar a errada. Depois, propõe o conserto.</p></div><p class="porque"><span>Por quê</span> Conferente que aprova tudo não confere nada.</p></article><article class="passo"><header><span class="n">5</span><h3>Você decide</h3></header><div class="quem"><span class="tag">Você</span><p>Lê a proposta, já testada, e diz sim ou não.</p></div><p class="porque"><span>Por quê</span> Autonomia não é a IA trabalhar sem você. É você continuar trabalhando com qualquer IA.</p></article></div></div></section>
-<section id="jeitos"><div class="wrap"><p class="kicker">Os 7 níveis</p><h2>Do arquivo que é seu ao conserto que espera o seu sim</h2><p class="sub">Cada nível se apoia no anterior. Os nomes nas etiquetas são kits grátis do INEMA para subir aquele degrau.</p>
+<section id="jeitos"><div class="wrap"><p class="kicker">Os 7 níveis</p><h2>Do arquivo que é seu ao conserto que espera o seu sim</h2><p class="sub">Cada nível se apoia no anterior. Os nomes nas etiquetas são kits grátis do ARCKHÉ AI para subir aquele degrau.</p>
 <div class="jeitos-l"><article class="jeito-l" id="n1">
 <div class="scan" data-cena="4"><div class="ctl"><span>A conta some, os arquivos ficam</span><button data-btn="" type="button">Pausar</button></div><div class="c1"><div class="c1-n"><b>Sua conta</b><span data-at="2" class="c1-x">desativada</span></div><div class="c1-p"><i data-at="1">conversas</i><i data-at="1">instruções</i><i data-at="1">projetos</i><b data-at="3">Na sua pasta: tudo abre</b></div></div></div>
 <div class="jl-txt"><p class="num">Nível 1</p><h3>Dados próprios</h3><p class="bom">O que importa abre sem a conta.</p><p>Conversas, instruções e projetos ficam em pastas suas, com cópia em outro lugar. Na missão, o pedido, os dados e cada resposta viram arquivos no seu computador.</p><p class="analogia">Como no dia a dia: a foto impressa na gaveta: a rede social pode fechar, a foto continua sua.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/plano-b-da-ia/guia/" target="_blank" rel="noopener">plano-b-da-ia</a></li><li><a href="https://inematds.github.io/protegendo-seus-repos/guia/" target="_blank" rel="noopener">protegendo-seus-repos</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">plano-b-da-ia</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">protegendo-seus-repos</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n2">
 <div class="scan" data-cena="5"><div class="ctl"><span>Um lugar só para pedir</span><button data-btn="" type="button">Pausar</button></div><div class="c2"><div class="c2-p">Monte a lista de pedidos</div><div class="c2-f" data-at="1"></div><div class="c2-m"><span data-at="1">Claude</span><span data-at="2">Codex</span><span data-at="3">outra IA</span></div><p data-at="4">O pedido é o mesmo. Muda quem responde.</p></div></div>
 <div class="jl-txt"><p class="num">Nível 2</p><h3>Interfaces independentes</h3><p class="bom">Você pede sempre no mesmo lugar.</p><p>Interface é onde você faz o pedido. Se ela só fala com uma IA, trocar de IA obriga você a mudar tudo. Na missão, o mesmo comando chama as duas.</p><p class="analogia">Como no dia a dia: a tomada da parede: você troca o aparelho, não a tomada.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/opencode-distri/guia/" target="_blank" rel="noopener">opencode-distri</a></li><li><a href="https://inematds.github.io/sala-multiplayer/guia/" target="_blank" rel="noopener">sala-multiplayer</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">opencode-distri</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">sala-multiplayer</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n3">
 <div class="scan" data-cena="5"><div class="ctl"><span>A mesma conta em duas IAs</span><button data-btn="" type="button">Pausar</button></div><div class="c3"><div><b>Claude</b><i data-at="1">Ana 100</i><i data-at="1">Bruno 130</i><i data-at="1">Davi 120</i><em data-at="3">total 350</em></div><div><b>Codex</b><i data-at="2">Ana 100</i><i data-at="2">Bruno 130</i><i data-at="2">Davi 120</i><em data-at="3">total 350</em></div><p data-at="4">As duas batem com o gabarito</p></div></div>
 <div class="jl-txt"><p class="num">Nível 3</p><h3>Inferência diversificada</h3><p class="bom">Mais de uma IA sabe fazer a sua tarefa.</p><p>Inferência é a IA calculando a resposta. Você roda a mesma tarefa em duas empresas e compara com a resposta certa, em vez de achar que a outra serve.</p><p class="analogia">Como no dia a dia: dois fornecedores de farinha, os dois já testados na sua receita.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/ia-privada-3-niveis/guia/" target="_blank" rel="noopener">ia-privada-3-niveis</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">ia-privada-3-niveis</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n4">
 <div class="scan" data-cena="5"><div class="ctl"><span>A instrução é um arquivo seu</span><button data-btn="" type="button">Pausar</button></div><div class="c4"><div class="c4-d"><b>Seu arquivo de instruções</b><i data-at="1">um pedido por cliente</i><i data-at="2">vale a última versão</i><i data-at="3">quem cancelou sai</i></div><div class="c4-l"><span data-at="4">Claude lê</span><span data-at="4">Codex lê</span></div></div></div>
 <div class="jl-txt"><p class="num">Nível 4</p><h3>Agentes próprios</h3><p class="bom">As instruções são suas e outra IA consegue ler.</p><p>Agente é a IA que segue instruções para fazer um trabalho. Se as instruções moram dentro de um serviço, ele é dono do agente. Em arquivo de texto, o agente vai com você.</p><p class="analogia">Como no dia a dia: a receita escrita no seu caderno, e não na cabeça do cozinheiro.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/agente-claude-codex/guia/" target="_blank" rel="noopener">agente-claude-codex</a></li><li><a href="https://inematds.github.io/ia-mesmo-padrao/guia/" target="_blank" rel="noopener">ia-mesmo-padrao</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">agente-claude-codex</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">ia-mesmo-padrao</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n5">
 <div class="scan" data-cena="5"><div class="ctl"><span>Uma para, a outra assume</span><button data-btn="" type="button">Pausar</button></div><div class="c5"><div class="c5-r"><b>Claude</b><u data-at="1" style="--w:45%"></u><s data-at="2">parou</s></div><div class="c5-r"><b>Codex</b><u data-at="3" style="--w:100%"></u><s class="ok" data-at="4">entregou</s></div></div></div>
 <div class="jl-txt"><p class="num">Nível 5</p><h3>Orquestração independente</h3><p class="bom">Uma IA para e a outra continua.</p><p>Orquestração é decidir quem faz o quê e em que ordem. Quem decide é um programa seu. Na missão, ele finge que a primeira IA caiu e passa o pedido para a segunda.</p><p class="analogia">Como no dia a dia: o gerador do prédio, que entra quando a luz cai.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/painel-agentes/guia/" target="_blank" rel="noopener">painel-agentes</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">painel-agentes</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n6">
 <div class="scan" data-cena="5"><div class="ctl"><span>O erro plantado</span><button data-btn="" type="button">Pausar</button></div><div class="c6"><p><span>Ana</span><span>100</span></p><p><span>Bruno</span><span>130</span></p><p><span>Davi</span><span>120</span></p><p class="c6-t" data-at="1"><span>Total</span><span>360</span></p><p class="c6-c" data-at="2">100 + 130 + 120 = 350</p><div class="c6-s" data-at="3">REPROVADO</div></div></div>
 <div class="jl-txt"><p class="num">Nível 6</p><h3>Auditoria independente</h3><p class="bom">Quem confere não é quem fez.</p><p>Outra IA, de outra empresa, refaz as contas. Para saber se ela confere mesmo, o programa planta um erro e vê se ela pega.</p><p class="analogia">Como no dia a dia: o contador de fora, que não fechou o caixa que está conferindo.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/revisao-cruzada/guia/" target="_blank" rel="noopener">revisao-cruzada</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">revisao-cruzada</a></li></ul></div>
 </article>
 <article class="jeito-l" id="n7">
 <div class="scan" data-cena="6"><div class="ctl"><span>O conserto espera você</span><button data-btn="" type="button">Pausar</button></div><div class="c7"><span data-at="1">A IA propõe</span><span data-at="2">O programa testa</span><span class="c7-v" data-at="3">Espera o seu sim</span><span class="c7-b" data-at="4">Você aprova</span><span data-at="5">Aplicado</span></div></div>
 <div class="jl-txt"><p class="num">Nível 7</p><h3>Autocorreção supervisionada</h3><p class="bom">A IA conserta, você autoriza.</p><p>A IA propõe o conserto e o programa testa. Ele fica guardado até o seu sim: sem ele, nada muda.</p><p class="analogia">Como no dia a dia: o mecânico que mostra a peça e o preço antes de trocar.</p>
-<ul class="chips"><li><a href="https://inematds.github.io/agente-que-aprende/guia/" target="_blank" rel="noopener">agente-que-aprende</a></li><li><a href="https://inematds.github.io/loop-r/guia/" target="_blank" rel="noopener">loop-r</a></li></ul></div>
+<ul class="chips"><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">agente-que-aprende</a></li><li><a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">loop-r</a></li></ul></div>
 </article></div>
 <div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>Preso</th><th>Prova de que soltou</th></tr></thead><tbody><tr><th>N1 · Dados próprios</th><td>a conta fecha e leva o histórico</td><td>os arquivos abrem sem internet</td></tr><tr><th>N2 · Interfaces independentes</th><td>trocar de IA é mudar de ferramenta</td><td>o mesmo pedido chama as duas</td></tr><tr><th>N3 · Inferência diversificada</th><td>você só conhece uma IA</td><td>as duas acertam a mesma tarefa</td></tr><tr><th>N4 · Agentes próprios</th><td>o agente mora dentro do serviço</td><td>as duas seguem o mesmo arquivo</td></tr><tr><th>N5 · Orquestração independente</th><td>a IA cai e o trabalho para</td><td>a segunda entrega no lugar da primeira</td></tr><tr><th>N6 · Auditoria independente</th><td>a IA dá nota para si mesma</td><td>a outra pega o erro plantado</td></tr><tr><th>N7 · Autocorreção supervisionada</th><td>a IA muda as coisas sem perguntar</td><td>o conserto fica parado até o seu sim</td></tr></tbody></table></div>
 <div class="teste" id="teste"><h3>Onde você está preso? Marque só o que você já fez de verdade.</h3><div class="t-q"><label><input type="checkbox" data-q="0"/><span><b>N1</b> Se a sua conta de IA sumir hoje, você abre no seu computador as conversas, as instruções e os projetos que importam?</span></label><label><input type="checkbox" data-q="1"/><span><b>N2</b> O lugar onde você pede o trabalho continua o mesmo quando você troca a IA?</span></label><label><input type="checkbox" data-q="2"/><span><b>N3</b> Neste mês, você já fez a mesma tarefa em duas IAs de empresas diferentes e conferiu as duas?</span></label><label><input type="checkbox" data-q="3"/><span><b>N4</b> As instruções dos seus agentes estão em arquivos de texto seus, que outra IA consegue seguir?</span></label><label><input type="checkbox" data-q="4"/><span><b>N5</b> Quando uma IA para no meio, o trabalho passa sozinho para outra?</span></label><label><input type="checkbox" data-q="5"/><span><b>N6</b> Quem confere o trabalho da sua IA é outra IA, de outra empresa, ou um programa seu?</span></label><label><input type="checkbox" data-q="6"/><span><b>N7</b> Quando aparece um erro, o sistema propõe o conserto, testa e espera o seu sim?</span></label></div><div class="t-r" aria-live="polite"><p data-res="0"><b>Você está no nível 0 de 7.</b> Onde está preso: Dados próprios. Próximo passo: Exporte o que está só na conta e guarde numa pasta sua, com cópia em outro lugar.</p><p data-res="1" hidden><b>Você está no nível 1 de 7.</b> Onde está preso: Interfaces independentes. Próximo passo: Leve uma tarefa sua para uma ferramenta que aceite mais de uma IA.</p><p data-res="2" hidden><b>Você está no nível 2 de 7.</b> Onde está preso: Inferência diversificada. Próximo passo: Rode a missão do kit com duas IAs.</p><p data-res="3" hidden><b>Você está no nível 3 de 7.</b> Onde está preso: Agentes próprios. Próximo passo: Tire as instruções de dentro do serviço e passe para um arquivo de texto.</p><p data-res="4" hidden><b>Você está no nível 4 de 7.</b> Onde está preso: Orquestração independente. Próximo passo: Rode a missão derrubando uma das IAs e veja a outra assumir.</p><p data-res="5" hidden><b>Você está no nível 5 de 7.</b> Onde está preso: Auditoria independente. Próximo passo: Ponha outra IA para conferir e plante um erro.</p><p data-res="6" hidden><b>Você está no nível 6 de 7.</b> Onde está preso: Autocorreção supervisionada. Próximo passo: Escolha um erro que se repete e crie uma conferência que barre ele antes de sair, com o seu sim.</p><p data-res="7" hidden><b>Você está no nível 7 de 7.</b> Repita a missão todo mês: conta, preço e regra mudam.</p></div><p class="mut">O nível conta em sequência: um degrau pulado segura os de cima. Nada do que você marca sai desta página.</p></div></div></section>
@@ -399,7 +398,7 @@
 <section id="comecar"><div class="wrap"><div class="col"><p class="kicker">Na prática</p><h2>Cole este pedido na sua IA</h2>
 <ol class="tres"><li><p>Abra o Claude Code ou o Codex numa pasta sua. São programas à parte: usar o Claude ou o ChatGPT no navegador não basta para a missão.</p></li><li><p>Cole o pedido. A IA explica o kit, faz as 7 perguntas e mostra a missão simulada.</p></li><li><p>Diga sim para a missão de verdade e leia o que cada nível provou.</p></li></ol>
 <div class="pedido"><div class="pedido-barra"><p>O texto é para a IA. Você só copia.</p><button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button></div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/declaude (README e declaude.py). Me explique em linguagem simples o que ele testa e o que ele não prova. Não mude nada ainda.
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-declaude (README e declaude.py). Me explique em linguagem simples o que ele testa e o que ele não prova. Não mude nada ainda.
 Depois do meu sim:
 1. Baixe o kit numa pasta minha e rode os testes.
 2. Me faça as 7 perguntas da nota, uma por vez, e diga onde estou preso e qual é o próximo passo.
@@ -408,7 +407,7 @@ Depois do meu sim:
 5. Me ajude a escolher uma tarefa minha, pequena e sem dado de cliente, para criar em tarefas/ com a resposta certa que eu conferir.
 Não aplique nenhum conserto sem a minha aprovação e nunca publique os meus arquivos.</pre></div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
-<div class="cartoes3"><div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Faça o <a href="#teste">teste de 7 perguntas</a> aqui na página.</p></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O repositório, a pasta pública do projeto, é <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">github.com/inematds/declaude</a>.</p></div><div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/declaude/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div></div>
+<div class="cartoes3"><div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Faça o <a href="#teste">teste de 7 perguntas</a> aqui na página.</p></div><div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador. O repositório, a pasta pública do projeto, é <a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-declaude</a>.</p></div><div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div></div>
 </div></div></section>
 <section id="video" data-gv-secao hidden><div class="wrap"><p class="kicker">Vídeos</p><h2>Veja o projeto em vídeo</h2>
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
@@ -423,13 +422,13 @@ Não aplique nenhum conserto sem a minha aprovação e nunca publique os meus ar
 <section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Perguntas</p><h2>Perguntas antes de começar</h2><div class="faq">
 <details><summary>Preciso programar?</summary><p>Não. O teste roda nesta página. Para a missão, a sua IA instala e roda, sempre com o seu sim.</p></details>
 <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. A missão real usa a cota dos planos que você já tem. O modo simulado não usa nada.</p></details>
-<details><summary>Tem ligação com outros projetos chamados Declaude?</summary><p>Não. Há outros com esse nome, alguns para sair do Claude. Este é do INEMA e mantém o Claude como uma das opções. Também não tem ligação com a Anthropic nem com a OpenAI.</p></details>
+<details><summary>Tem ligação com outros projetos chamados Declaude?</summary><p>Não. Há outros com esse nome, alguns para sair do Claude. Este é do ARCKHÉ AI e mantém o Claude como uma das opções. Também não tem ligação com a Anthropic nem com a OpenAI.</p></details>
 <details><summary>Meus arquivos vão para as IAs?</summary><p>Vai o que está na tarefa: o pedido e os dados. Na conferência e no conserto, a resposta de uma IA também vai para a outra. Por isso, comece sem dado de cliente.</p></details>
 <details><summary>Posso usar outra IA?</summary><p>Sim, se ela tiver um programa que receba texto e devolva texto. Você acrescenta uma linha na lista de IAs. Só medimos Claude e Codex.</p></details>
 <details><summary>Preciso chegar ao nível 7?</summary><p>Não. O nível 1 já evita a pior perda. Suba o próximo quando fizer falta.</p></details>
 </div></div></div></section>
-<section class="fecho"><div class="wrap"><h2>Se a sua IA parar amanhã, o que continua funcionando?</h2><p>O Declaude é grátis no inema.club, direto na internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
-<p class="tresv"><a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">O kit no GitHub</a> · <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://inematds.github.io/roadmap2027/guia/" target="_blank" rel="noopener">Roadmap 2027</a></p></div></section>
+<section class="fecho"><div class="wrap"><h2>Se a sua IA parar amanhã, o que continua funcionando?</h2><p>O Declaude é grátis no arckhe, direto na internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">O kit no GitHub</a> · <a href="https://github.com/linnoff88-dev/arckhe-declaude/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://linnoff88-dev.github.io/arckhe-declaude/guia/" target="_blank" rel="noopener">Roadmap 2027</a></p></div></section>
 <script>
 (function(){var q=[].slice.call(document.querySelectorAll('#teste [data-q]')),r=[].slice.call(document.querySelectorAll('#teste [data-res]'));
 function v(){var n=0;while(n<q.length&&q[n].checked)n++;r.forEach(function(p){p.hidden=+p.dataset.res!==n})}q.forEach(function(c){c.addEventListener('change',v)});v()})();
@@ -439,9 +438,9 @@ function v(){var n=0;while(n<q.length&&q[n].checked)n++;r.forEach(function(p){p.
 
 <footer><div class="wrap">
   <nav aria-label="Rodapé">
-    <span>Declaude · kit do INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">GitHub</a>
+    <span>Declaude · kit do ARCKHÉ AI</span>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-declaude" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>
