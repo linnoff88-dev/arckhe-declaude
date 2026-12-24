@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Declaude — cambia de IA y sigue trabajando</title>
+<meta name="description" content="Los precios, las reglas y las cuentas de IA cambian sin aviso. Descubre en cuál de los 7 niveles dependes de una sola empresa y prueba a cambiar de IA usando dos distintas.">
+<meta property="og:title" content="Tu IA puede dejar de funcionar. Tu trabajo puede seguir.">
+<meta property="og:description" content="7 niveles para usar cualquier IA sin depender de ninguna. Gratis en inema.club.">
+<meta property="og:image" content="https://inematds.github.io/declaude/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/declaude/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/declaude/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/declaude/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.scan [data-at]{opacity:.16;transition:opacity .35s,transform .35s}.scan [data-at].on{opacity:1}
+.scan i,.scan s,.scan u,.scan em{font-style:normal;text-decoration:none}
+.c1,.c3{display:grid;grid-template-columns:1fr 1fr;gap:12px}.c1-n,.c1-p,.c3>div,.c4-d,.c6{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}.c1-n{border-style:dashed;place-content:center;text-align:center}.c1-x{color:#ef4444;font-weight:700}.c1-p i,.c4-d i{background:rgba(148,163,184,.14);border-radius:8px;padding:6px 10px}.c1-p b{color:#22a35a}
+.c2{display:grid;gap:10px;justify-items:center;text-align:center}.c2-p{border:2px solid var(--amb);border-radius:12px;padding:12px 16px;font-weight:700}.c2-f{width:2px;height:26px;background:var(--amb)}.c2-m{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.c2-m span{border:1px solid var(--line);border-radius:99px;padding:8px 14px}.c2-m .cur{background:var(--amb);color:#111;font-weight:700}
+.c3 em{font-weight:800;color:#22a35a}.c3 p{grid-column:1/-1;margin:0;text-align:center;font-weight:700}
+.c4{display:grid;gap:12px}.c4-l{display:flex;gap:10px}.c4-l span{flex:1;text-align:center;border-top:3px solid var(--sky);padding:8px 4px;font-weight:700}
+.c5{display:grid;gap:18px}.c5-r{display:grid;grid-template-columns:62px 1fr 78px;gap:10px;align-items:center}.c5-r u{height:12px;border-radius:9px;background:var(--amb);width:0;transition:width .7s}.c5-r u.on{width:var(--w)}.c5-r s{color:#ef4444;font-weight:700}.c5-r .ok{color:#22a35a}
+.c6{position:relative}.c6 p{display:flex;justify-content:space-between;margin:0}.c6 .c6-t{border-top:1px solid var(--line);padding-top:8px;font-weight:800;color:#ef4444}.c6 .c6-c{justify-content:flex-end;color:#22a35a}.c6-s{justify-self:center;border:3px solid #ef4444;color:#ef4444;border-radius:8px;padding:4px 14px;font-weight:800;transform:rotate(-4deg)}
+.c7{display:grid;gap:8px}.c7 span{border-left:4px solid var(--line);padding:8px 12px}.c7 .on{border-color:var(--sky)}.c7 .c7-v.on{border-color:var(--amb)}.c7 .c7-b.on{background:#22a35a;color:#fff;border-radius:8px;font-weight:700;border-color:#22a35a}
+.teste{margin-top:48px;border:2px solid var(--amb);border-radius:18px;padding:24px;scroll-margin-top:90px}.t-q{display:grid;gap:10px;margin:16px 0}.t-q label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px}.t-q input{width:22px;height:22px;flex:none;accent-color:#E2A23B}.t-r p{font-size:1.1rem;margin:0}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔌 Declaude</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">7 niveles</a><a href="#teste">Prueba</a><a href="#importantes">Preguntas</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1><span class="marcao"><span class="nm">Declaude</span> <span class="esp">Independencia de la IA en 7 niveles</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tu IA puede fallar.</span> <span class="l">Tu trabajo puede seguir.</span> <span class="l"><em>Prueba el cambio hoy.</em></span></span></h1>
+<p class="lead">El precio, las reglas y las condiciones de tu cuenta pueden cambiar sin consultarte. Declaude te muestra en cuál de los 7 niveles dependes de una sola empresa. También te permite probar el cambio entre dos IA simulando que una deja de funcionar. No se trata de dejar Claude, sino de aprovechar lo mejor de cada IA sin depender de ninguna.</p>
+</div>
+<figure class="f2"><img alt="Banner de Declaude: cambia de IA y sigue trabajando" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot"><div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a><a class="btn ghost" href="#teste">Ver mi nivel de dependencia</a></div>
+<ul class="fatos"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Puedes hacer la prueba de 7 preguntas en esta misma página.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La misión completa usa dos IA a las que ya tienes acceso por suscripción. Si tienes menos de dos, puedes usar el modo simulado.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>5 misiones reales con Claude y Codex el 24 de diciembre de 2026: las 5 superaron los 7 niveles.</span></li></ul></div>
+<figure class="f1"><img alt="Esfera de vidrio con una red de luz conectada a varios cables a la vez" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para qué sirve este kit</p>
+<p class="frase"><strong>Quieres cambiar de IA cuando lo necesites, sin perder lo que ya construiste.</strong> Este kit gratis trae tres cosas:</p>
+<ul class="tres-j"><li>la prueba: siete preguntas que te muestran en qué nivel te quedaste;</li><li>la misión: una tarea corta que recorre los 7 niveles con dos IA de verdad;</li><li>el camino: en cada nivel, los kits gratis de INEMA te ayudan a subir al siguiente.</li></ul>
+<p class="mut">La idea nació de una pérdida. Desactivaron la cuenta de ChatGPT de Nei Maldaner, de INEMA, y allí quedaron cuatro años de conversaciones. Los proyectos estaban en sus propias carpetas y siguieron adelante.</p>
+<p class="analogia"><b>Como en el día a día:</b> la IA es una pieza del taller. Si hace falta, cambias la pieza. El taller, las herramientas y los clientes son tuyos.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap"><p class="kicker">Para quién</p><h2>Es para ti si…</h2><div class="publicos">
+<article class="pub"><img alt="Manos sobre el mostrador de una pastelería, junto a un pastel y un cuaderno" class="quem-img" height="507" loading="lazy" src="../assets/quem-negocio.jpg" width="760"/><h3>Ya usas la IA en tu negocio</h3><p>Pedidos, cotizaciones y respuestas a clientes. Si tu cuenta deja de funcionar un viernes, quieres saber quién se hace cargo.</p><p class="usa">Usa: la prueba y los niveles 1 y 5</p></article>
+<article class="pub"><img alt="Manos sobre una mesa con una laptop y un micrófono" class="quem-img" height="507" loading="lazy" src="../assets/quem-conteudo.jpg" width="760"/><h3>Guardas años de conversaciones en una sola cuenta</h3><p>Guiones, búsquedas e instrucciones que fuiste ajustando. Hoy solo puedes acceder a todo eso con una cuenta de esa empresa.</p><p class="usa">Usa: los niveles 1 y 4</p></article>
+<article class="pub"><img alt="Manos en el teclado frente a dos monitores" class="quem-img" height="507" loading="lazy" src="../assets/quem-codigo.jpg" width="760"/><h3>Trabajas con Claude Code o Codex</h3><p>Uno llega a su límite y el otro está a mano. Quieres pasarle el trabajo sin volver a explicar todo.</p><p class="usa">Usa: la misión completa</p></article>
+</div></div></section>
+
+<section id="passos"><div class="wrap"><figure class="largo topo-sec"><img alt="Los 7 niveles de Declaude" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure><hr class="risco"/>
+<p class="kicker">Cómo funciona</p><h2>De la prueba al cambio, en 5 pasos</h2><p class="sub">Haces el primero y el último. El programa y las IA se encargan de los demás.</p><div class="passos"><article class="passo"><header><span class="n">1</span><h3>Descubres en qué nivel te estancaste</h3></header><div class="quem"><span class="tag">Tú</span><p>Respondes siete preguntas, una por nivel. Marca «sí» solo si ya lo hiciste.</p></div><p class="porque"><span>Por qué</span> Empiezas por el primer nivel que te falta. Ese nivel varía de una persona a otra.</p></article><article class="passo"><header><span class="n">2</span><h3>Dos IA hacen la misma tarea</h3></header><div class="quem"><span class="tag prog">El programa</span><p>Les da la misma instrucción a las dos: leer los mensajes de una pastelería y armar la lista final.</p></div><div class="quem"><span class="tag ia">La IA</span><p>Cada una responde sin ver la respuesta de la otra.</p></div><p class="porque"><span>Por qué</span> En los mensajes hay un pedido modificado y otro cancelado. La respuesta correcta ya está guardada, así que puedes comprobar el resultado.</p></article><article class="passo"><header><span class="n">3</span><h3>Una falla y la otra toma el relevo</h3></header><div class="quem"><span class="tag prog">El programa</span><p>Simula que la primera IA dejó de funcionar y le pasa la instrucción a la segunda.</p></div><p class="porque"><span>Por qué</span> Es mejor ver qué pasa durante una prueba que el día de la entrega.</p></article><article class="passo"><header><span class="n">4</span><h3>Se introduce un error a propósito</h3></header><div class="quem"><span class="tag prog">El programa</span><p>Le suma 10 al total y le muestra la lista a la IA que no hizo el trabajo.</p></div><div class="quem"><span class="tag ia">La IA</span><p>Debe aprobar la lista correcta y rechazar la que tiene el error. Luego propone cómo corregirlo.</p></div><p class="porque"><span>Por qué</span> Si aprueba todo, no está revisando nada.</p></article><article class="passo"><header><span class="n">5</span><h3>Decides</h3></header><div class="quem"><span class="tag">Tú</span><p>Lees la propuesta, que ya se puso a prueba, y dices sí o no.</p></div><p class="porque"><span>Por qué</span> Tener autonomía significa poder seguir trabajando con cualquier IA. Que la IA trabaje por su cuenta es otra cosa.</p></article></div></div></section>
+
+<section id="jeitos"><div class="wrap"><p class="kicker">Los 7 niveles</p><h2>De tener tus propios archivos a aprobar cada corrección</h2><p class="sub">Cada nivel se apoya en el anterior. Las etiquetas muestran los kits gratis de INEMA que te ayudan a pasar al siguiente nivel.</p>
+<div class="jeitos-l"><article class="jeito-l" id="n1">
+<div class="scan" data-cena="4"><div class="ctl"><span>La cuenta desaparece, los archivos quedan</span><button data-btn="" type="button">Pausar</button></div><div class="c1"><div class="c1-n"><b>Tu cuenta</b><span data-at="2" class="c1-x">desactivada</span></div><div class="c1-p"><i data-at="1">conversaciones</i><i data-at="1">instrucciones</i><i data-at="1">proyectos</i><b data-at="3">Puedes abrir todo en tu carpeta</b></div></div></div>
+<div class="jl-txt"><p class="num">Nivel 1</p><h3>Datos propios</h3><p class="bom">Puedes abrir lo que importa sin tu cuenta.</p><p>Las conversaciones, las instrucciones y los proyectos quedan en tus carpetas, con una copia en otro lugar. En la misión, guardas la instrucción, los datos y cada respuesta como archivos en tu computadora.</p><p class="analogia">Como en el día a día: si guardas una foto impresa en un cajón, sigue siendo tuya aunque cierre la red social.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/plano-b-da-ia/guia/es/" target="_blank" rel="noopener">plano-b-da-ia</a></li><li><a href="https://inematds.github.io/protegendo-seus-repos/guia/es/" target="_blank" rel="noopener">protegendo-seus-repos</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n2">
+<div class="scan" data-cena="5"><div class="ctl"><span>Un solo lugar para dar instrucciones</span><button data-btn="" type="button">Pausar</button></div><div class="c2"><div class="c2-p">Arma la lista de pedidos</div><div class="c2-f" data-at="1"></div><div class="c2-m"><span data-at="1">Claude</span><span data-at="2">Codex</span><span data-at="3">otra IA</span></div><p data-at="4">La instrucción es la misma. Cambia quién responde.</p></div></div>
+<div class="jl-txt"><p class="num">Nivel 2</p><h3>Interfaces independientes</h3><p class="bom">Siempre das las instrucciones en el mismo lugar.</p><p>La interfaz es donde das las instrucciones. Si solo funciona con una IA, tienes que cambiar todo al elegir otra. En la misión, usas el mismo comando con las dos.</p><p class="analogia">Como en el día a día: puedes conectar otro aparato al mismo enchufe.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/opencode-distri/guia/es/" target="_blank" rel="noopener">opencode-distri</a></li><li><a href="https://inematds.github.io/sala-multiplayer/guia/es/" target="_blank" rel="noopener">sala-multiplayer</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n3">
+<div class="scan" data-cena="5"><div class="ctl"><span>El mismo cálculo con dos IA</span><button data-btn="" type="button">Pausar</button></div><div class="c3"><div><b>Claude</b><i data-at="1">Ana 100</i><i data-at="1">Bruno 130</i><i data-at="1">Davi 120</i><em data-at="3">total 350</em></div><div><b>Codex</b><i data-at="2">Ana 100</i><i data-at="2">Bruno 130</i><i data-at="2">Davi 120</i><em data-at="3">total 350</em></div><p data-at="4">Las dos dan la respuesta correcta</p></div></div>
+<div class="jl-txt"><p class="num">Nivel 3</p><h3>Inferencia diversificada</h3><p class="bom">Más de una IA puede hacer tu tarea.</p><p>La inferencia es el proceso que usa la IA para generar una respuesta. Haz la misma tarea con dos IA de empresas distintas y comprueba si las dos dan la respuesta correcta.</p><p class="analogia">Como en el día a día: ya probaste en tu receta la harina de dos proveedores.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/es/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/ia-privada-3-niveis/guia/es/" target="_blank" rel="noopener">ia-privada-3-niveis</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n4">
+<div class="scan" data-cena="5"><div class="ctl"><span>Las instrucciones están en tu archivo</span><button data-btn="" type="button">Pausar</button></div><div class="c4"><div class="c4-d"><b>Tu archivo de instrucciones</b><i data-at="1">un pedido por cliente</i><i data-at="2">usa la última versión</i><i data-at="3">excluye a quien canceló</i></div><div class="c4-l"><span data-at="4">Claude lo lee</span><span data-at="4">Codex lo lee</span></div></div></div>
+<div class="jl-txt"><p class="num">Nivel 4</p><h3>Agentes propios</h3><p class="bom">Las instrucciones son tuyas y otra IA puede leerlas.</p><p>Un agente es una IA que sigue instrucciones para hacer un trabajo. Si las instrucciones quedan dentro de un servicio, tu agente depende de ese servicio. Si las guardas en un archivo de texto, puedes llevar tu agente a otro lugar.</p><p class="analogia">Como en el día a día: si anotas la receta en tu cuaderno, cualquiera puede prepararla.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/agente-claude-codex/guia/es/" target="_blank" rel="noopener">agente-claude-codex</a></li><li><a href="https://inematds.github.io/ia-mesmo-padrao/guia/es/" target="_blank" rel="noopener">ia-mesmo-padrao</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n5">
+<div class="scan" data-cena="5"><div class="ctl"><span>Si una se detiene, la otra toma el relevo</span><button data-btn="" type="button">Pausar</button></div><div class="c5"><div class="c5-r"><b>Claude</b><u data-at="1" style="--w:45%"></u><s data-at="2">se detuvo</s></div><div class="c5-r"><b>Codex</b><u data-at="3" style="--w:100%"></u><s class="ok" data-at="4">entregó</s></div></div></div>
+<div class="jl-txt"><p class="num">Nivel 5</p><h3>Orquestación independiente</h3><p class="bom">Si una IA se detiene, la otra continúa.</p><p>Orquestar es decidir quién hace qué y en qué orden. Un programa tuyo toma esas decisiones. En la misión, simula que la primera IA dejó de funcionar y le pasa la instrucción a la segunda.</p><p class="analogia">Como en el día a día: el generador del edificio se enciende cuando se corta la luz.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/ia-com-rota-reserva/guia/es/" target="_blank" rel="noopener">ia-com-rota-reserva</a></li><li><a href="https://inematds.github.io/painel-agentes/guia/es/" target="_blank" rel="noopener">painel-agentes</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n6">
+<div class="scan" data-cena="5"><div class="ctl"><span>Un error a propósito</span><button data-btn="" type="button">Pausar</button></div><div class="c6"><p><span>Ana</span><span>100</span></p><p><span>Bruno</span><span>130</span></p><p><span>Davi</span><span>120</span></p><p class="c6-t" data-at="1"><span>Total</span><span>360</span></p><p class="c6-c" data-at="2">100 + 130 + 120 = 350</p><div class="c6-s" data-at="3">REPROBADO</div></div></div>
+<div class="jl-txt"><p class="num">Nivel 6</p><h3>Auditoría independiente</h3><p class="bom">Alguien más revisa el trabajo.</p><p>Una IA de otra empresa vuelve a hacer las cuentas. Para comprobar que de verdad revisa el trabajo, el programa introduce un error a propósito y verifica si lo detecta.</p><p class="analogia">Como en el día a día: un contador externo revisa el cierre de caja que hizo otra persona.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/revisao-cruzada/guia/es/" target="_blank" rel="noopener">revisao-cruzada</a></li></ul></div>
+</article>
+<article class="jeito-l" id="n7">
+<div class="scan" data-cena="6"><div class="ctl"><span>La corrección espera tu aprobación</span><button data-btn="" type="button">Pausar</button></div><div class="c7"><span data-at="1">La IA propone</span><span data-at="2">El programa prueba</span><span class="c7-v" data-at="3">Espera tu aprobación</span><span class="c7-b" data-at="4">Das tu aprobación</span><span data-at="5">Corrección aplicada</span></div></div>
+<div class="jl-txt"><p class="num">Nivel 7</p><h3>Autocorrección supervisada</h3><p class="bom">La IA prepara la corrección y decides si se aplica.</p><p>La IA propone la corrección y el programa la prueba. La corrección queda guardada y solo se aplica con tu aprobación.</p><p class="analogia">Como en el día a día: el mecánico te muestra la pieza y el precio antes de cambiarla.</p>
+<ul class="chips"><li><a href="https://inematds.github.io/agente-que-aprende/guia/es/" target="_blank" rel="noopener">agente-que-aprende</a></li><li><a href="https://inematds.github.io/loop-r/guia/es/" target="_blank" rel="noopener">loop-r</a></li></ul></div>
+</article></div>
+<div class="tabela-wrap"><table class="tabela"><thead><tr><th></th><th>De qué dependes</th><th>Cómo sabes que ya tienes el control</th></tr></thead><tbody><tr><th>N1 · Datos propios</th><td>si pierdes la cuenta, pierdes el historial</td><td>puedes abrir los archivos sin internet</td></tr><tr><th>N2 · Interfaces independientes</th><td>si cambias de IA, tienes que cambiar de herramienta</td><td>puedes usar la misma instrucción con las dos IA</td></tr><tr><th>N3 · Inferencia diversificada</th><td>solo conoces una IA</td><td>las dos resuelven bien la misma tarea</td></tr><tr><th>N4 · Agentes propios</th><td>el agente depende del servicio donde lo creaste</td><td>las dos siguen el mismo archivo</td></tr><tr><th>N5 · Orquestación independiente</th><td>si la IA falla, el trabajo se detiene</td><td>la segunda entrega el trabajo en lugar de la primera</td></tr><tr><th>N6 · Auditoría independiente</th><td>la IA se pone su propio puntaje</td><td>la otra detecta el error que pusiste a propósito</td></tr><tr><th>N7 · Autocorrección supervisada</th><td>la IA hace cambios sin consultarte</td><td>la corrección espera tu aprobación</td></tr></tbody></table></div>
+<div class="teste" id="teste"><h3>¿En qué nivel te quedaste? Marca solo lo que ya hiciste de verdad.</h3><div class="t-q"><label><input type="checkbox" data-q="0"/><span><b>N1</b> Si tu cuenta de IA desaparece hoy, ¿puedes abrir en tu computadora las conversaciones, las instrucciones y los proyectos que importan?</span></label><label><input type="checkbox" data-q="1"/><span><b>N2</b> Cuando cambias de IA, ¿sigues dando las instrucciones en el mismo lugar?</span></label><label><input type="checkbox" data-q="2"/><span><b>N3</b> Este mes, ¿hiciste la misma tarea con dos IA de empresas distintas y revisaste las dos respuestas?</span></label><label><input type="checkbox" data-q="3"/><span><b>N4</b> ¿Tienes las instrucciones de tus agentes en archivos de texto tuyos que otra IA puede seguir?</span></label><label><input type="checkbox" data-q="4"/><span><b>N5</b> Cuando una IA se detiene a mitad de una tarea, ¿el trabajo pasa automáticamente a otra?</span></label><label><input type="checkbox" data-q="5"/><span><b>N6</b> ¿El trabajo de tu IA lo revisa otra IA de otra empresa o un programa tuyo?</span></label><label><input type="checkbox" data-q="6"/><span><b>N7</b> Cuando aparece un error, ¿el sistema propone una corrección, la prueba y espera tu aprobación?</span></label></div><div class="t-r" aria-live="polite"><p data-res="0"><b>Estás en el nivel 0 de 7.</b> Te falta avanzar en Datos propios. Exporta lo que solo está en tu cuenta, guárdalo en una carpeta tuya y deja una copia en otro lugar.</p><p data-res="1" hidden><b>Estás en el nivel 1 de 7.</b> Te falta avanzar en Interfaces independientes. Haz una de tus tareas con una herramienta que admita más de una IA.</p><p data-res="2" hidden><b>Estás en el nivel 2 de 7.</b> Te falta avanzar en Inferencia diversificada. Haz la misión del kit con dos IA.</p><p data-res="3" hidden><b>Estás en el nivel 3 de 7.</b> Te falta avanzar en Agentes propios. Saca las instrucciones del servicio y guárdalas en un archivo de texto.</p><p data-res="4" hidden><b>Estás en el nivel 4 de 7.</b> Te falta avanzar en Orquestación independiente. Haz la misión, simula que una IA falla y comprueba si la otra toma el relevo.</p><p data-res="5" hidden><b>Estás en el nivel 5 de 7.</b> Te falta avanzar en Auditoría independiente. Introduce un error a propósito y pídele a otra IA que revise el trabajo.</p><p data-res="6" hidden><b>Estás en el nivel 6 de 7.</b> Te falta avanzar en Autocorrección supervisada. Elige un error frecuente y crea una revisión que lo detecte a tiempo. La corrección solo se aplica con tu aprobación.</p><p data-res="7" hidden><b>Estás en el nivel 7 de 7.</b> Repite la misión cada mes. Las cuentas, los precios y las reglas cambian.</p></div><p class="mut">Los niveles cuentan en orden. Si te saltas uno, los siguientes quedan pendientes. Lo que marcas se queda en esta página.</p></div></div></section>
+
+<section id="importantes"><div class="wrap"><p class="kicker">Preguntas importantes</p><h2>Tres preguntas antes de empezar</h2>
+<div class="questao"><h3 class="q-tit"><span class="qn">1</span>¿Esto es para dejar de usar Claude?</h3><p class="sub">No. El nombre surgió por lo que estaba pasando. Cambiar una dependencia por otra no resuelve nada.</p><figure class="q-img"><img alt="Una mano cambia un módulo luminoso en un panel con ranuras iguales" height="507" loading="lazy" src="../assets/questao-abandonar.jpg" width="760"/></figure><div class="duas"><div class="bloco"><h3>Qué cambió en diciembre</h3><p>Desde el 21 de diciembre de 2026, Claude Opus 5.6 no atiende pedidos de investigación para entrenar grandes modelos de lenguaje desde cero. Te avisa y pasa a un modelo anterior. Anthropic dice que es por seguridad, que la medida no se aplica a la programación y que afecta a menos del 0,1% de las sesiones.</p></div><div class="bloco"><h3>Qué podemos aprender de esto</h3><p>Aunque la regla no te afecte, deja claro quién decide. Con cualquier empresa de IA pueden cambiar el precio, los límites o el acceso a tu cuenta. Por eso el kit mantiene a Claude entre las opciones y agrega otra IA.</p></div></div><p class="analogia"><b>Como en el día a día:</b> puedes llevarte bien con tu proveedor y tener otros para que la tienda no dependa de uno solo.</p></div>
+<div class="questao"><h3 class="q-tit"><span class="qn">2</span>Si pierdo mi cuenta, ¿qué pierdo con ella?</h3><p class="sub">Depende de dónde esté guardada cada cosa. Revísalo mientras todavía tengas acceso.</p><figure class="q-img"><img alt="Un disco externo y una carpeta de archivo sobre la mesa" height="507" loading="lazy" src="../assets/questao-guardado.jpg" width="760"/></figure><div class="duas"><div class="bloco"><h3>Qué suele quedar en la cuenta</h3><ul class="lista"><li><div><strong>Conversaciones del sitio web y de la aplicación</strong><span>solicita una copia mientras todavía puedas entrar.</span></div></li><li><div><strong>Instrucciones guardadas en proyectos y asistentes</strong><span>copia el texto en un archivo propio.</span></div></li></ul></div><div class="bloco"><h3>Qué puedes guardar por tu cuenta</h3><ul class="lista sim"><li><div><strong>Proyectos en carpetas y en Git</strong><span>Git es el programa que guarda cada versión de los archivos.</span></div></li><li><div><strong>Instrucciones en un archivo de texto</strong><span>otra IA puede leerlas y seguirlas.</span></div></li></ul></div></div><p class="analogia"><b>Como en el día a día:</b> antes de cambiar de banco, descargas tus estados de cuenta.</p></div>
+<div class="questao"><h3 class="q-tit"><span class="qn">3</span>¿Por qué la IA no arregla todo sola?</h3><p class="sub">Porque una corrección equivocada, si se aplica sin revisión, crea otro problema.</p><figure class="q-img"><img alt="Un dedo a punto de presionar un botón verde de aprobación" height="507" loading="lazy" src="../assets/questao-sim.jpg" width="760"/></figure><div class="duas"><div class="bloco"><h3>Qué garantiza el programa</h3><p>El programa solo propone la corrección si el resultado coincide con la respuesta esperada. Si no coincide, la descarta.</p></div><div class="bloco"><h3>Qué solo puedes garantizar tú</h3><p>Que la respuesta esperada era la correcta. En tu trabajo, te toca decidir qué está bien.</p></div></div><p class="analogia"><b>Como en el día a día:</b> el practicante escribe el correo. A ti te toca presionar «Enviar».</p></div>
+</div></section>
+
+<section id="custos"><div class="wrap"><p class="kicker">Qué consume tu cuota de IA</p><h2>Cuándo se usa IA, cuándo basta el programa y cuándo interviene una API</h2><p class="sub">Si inicias sesión con tu cuenta de suscripción, la misión consume parte de la cuota de tu plan sin cargos por llamada. Hace 6 llamadas cortas con dos IA. La prueba de 7 preguntas no usa IA.</p>
+<div class="tres-c"><div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">Hacer la tarea, tomar el relevo, revisar los resultados y proponer una solución. Esto consume parte de la cuota de tu plan, que determina cuánto puedes usar la IA.</p></div><div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">Comparar con la respuesta correcta, introducir un error a propósito, cambiar de IA y guardar los archivos.</p></div><div class="bloco"><h3>🔌 API de servicio</h3><p class="mut">Una API permite que dos programas se comuniquen directamente. Por lo general, se cobra por uso. Aquí no se usa ninguna API. Para evitar cargos por error, el programa quita las claves de API conocidas de Claude y Codex antes de hacer las llamadas.</p></div></div>
+<table class="tabela"><tr><th>Etapa</th><th>Quién la realiza</th><th>Cuánto consume</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td>Hacer la misma tarea</td><td>🧠 Cada IA activa</td><td>1 llamada por IA</td><td><code>motores.json → comando</code></td></tr>
+<tr><td>Tomar el relevo si una IA falla</td><td>🧠 La siguiente de la lista</td><td>1 llamada</td><td><code>motores.json → ordem</code></td></tr>
+<tr><td>Revisar qué está bien y qué está mal</td><td>🧠 La IA que no hizo la tarea</td><td>2 llamadas</td><td><code>motores.json → comando</code></td></tr>
+<tr><td>Proponer una solución</td><td>🧠 La IA que tomó el relevo</td><td>1 llamada</td><td><code>motores.json → comando</code></td></tr>
+<tr><td>Comparar, introducir el error y guardar los archivos</td><td>⚙️ Programa</td><td>Nada</td><td>No usa ningún modelo</td></tr></table>
+<p class="sub">Todas las IA se configuran en el archivo <code>motores.json</code>. Si no indicas un modelo ahí, cada IA usa el que viene por defecto en su cuenta.</p></div></section>
+
+<section id="precisa"><div class="wrap"><p class="kicker">Antes de instalar</p><h2>Qué necesitas y qué no promete el kit</h2><div class="duas">
+<div class="bloco"><h3>Necesitas</h3><ul class="lista sim"><li><div><strong>Una computadora con Python 3.9 o una versión más reciente.</strong><span>Python es el lenguaje del kit. Lo probamos en Linux con Python 3.12. No lo probamos en Mac ni en Windows.</span></div></li><li><div><strong>Claude Code y Codex, con la sesión ya iniciada en ambos.</strong><span>Son las IA que trabajan en tu computadora. Cada una requiere su propio plan. Si solo tienes una, usa la prueba y el modo simulado.</span></div></li><li><div><strong>Unos minutos.</strong><span>En nuestras misiones, cada respuesta tardó de 3 a 9 segundos.</span></div></li></ul></div>
+<div class="bloco"><h3>El kit no promete</h3><ul class="lista"><li><div><strong>Poner a prueba todo tu flujo de trabajo.</strong><span>La misión incluida es una tarea pequeña. Para probar tu flujo de trabajo, crea una tarea con una respuesta correcta definida.</span></div></li><li><div><strong>Copiar tus conversaciones.</strong><span>Eso corresponde al nivel 1 y lo hace el kit Plano B da IA.</span></div></li><li><div><strong>Funcionar con cualquier IA.</strong><span>Medimos el rendimiento de Claude y Codex. También puedes usar Gemini, DeepSeek o un modelo en tu computadora, aunque no medimos su rendimiento.</span></div></li><li><div><strong>Saltarse bloqueos o límites.</strong><span>Cada IA se usa desde su programa oficial, según las reglas de tu cuenta.</span></div></li></ul></div></div></div></section>
+
+<section id="kit"><div class="wrap"><p class="kicker">Qué incluye el kit</p><h2>Todo lo que recibes en una sola lista</h2><p class="sub">Con este kit puedes seguir trabajando cuando cambies de IA, ya sea por elección o por necesidad. Incluye todo lo que ves en la lista. Es gratis y cabe en una carpeta.</p><div class="duas">
+<div class="bloco"><h3>Un programa que hace 3 cosas</h3><ul class="lista sim"><li><div><strong>«Níveis»</strong><span>muestra los 7 niveles y la pregunta de cada uno.</span></div></li><li><div><strong>«Nota»</strong><span>te hace las 7 preguntas, te dice dónde te atascaste y te indica el siguiente paso.</span></div></li><li><div><strong>«Missão»</strong><span>ejecuta una tarea en los 7 niveles, con tus IA o en modo simulado, y guarda un informe.</span></div></li></ul></div>
+<div class="bloco"><h3>Qué más incluye</h3><ul class="lista sim"><li><div><strong>Tres tareas listas para usar</strong><span>la tienda de pasteles en portugués, inglés y español, con la respuesta correcta.</span></div></li><li><div><strong>Lista de IA</strong><span>el archivo donde puedes activarlas, desactivarlas y cambiar su orden.</span></div></li><li><div><strong>Manifiesto</strong><span>el texto que dio origen al proyecto, en tres idiomas.</span></div></li><li><div><strong>Guía de implementación</strong><span>cómo construir el programa desde cero.</span></div></li><li><div><strong>Informes de nuestras misiones</strong><span>las cinco rondas reales, llamada por llamada.</span></div></li><li><div><strong>18 pruebas</strong><span>comprueban que el programa funcione en tu computadora.</span></div></li></ul></div></div></div></section>
+
+<section id="comecar"><div class="wrap"><div class="col"><p class="kicker">En la práctica</p><h2>Pega esta instrucción en tu IA</h2>
+<ol class="tres"><li><p>Abre Claude Code o Codex en una carpeta tuya. Son programas independientes. Usar Claude o ChatGPT en el navegador no basta para la misión.</p></li><li><p>Pega la instrucción. La IA te explica el kit, te hace las 7 preguntas y te muestra la misión simulada.</p></li><li><p>Da el sí para iniciar la misión real y lee qué demostró cada nivel.</p></li></ol>
+<div class="pedido"><div class="pedido-barra"><p>El texto es para la IA. Solo tienes que copiarlo.</p><button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button></div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/declaude (README y declaude.py). Explícame con palabras sencillas qué pone a prueba y qué no demuestra. Todavía no cambies nada.
+Cuando te diga que sí:
+1. Descarga el kit en una carpeta mía y ejecuta las pruebas.
+2. Hazme las 7 preguntas para calcular mi puntaje, una por una. Dime dónde me estanqué y cuál es el siguiente paso.
+3. Ejecuta la misión simulada y explícame cada nivel.
+4. Comprueba si tengo Claude Code y Codex con la sesión iniciada. Si es así, dime que la misión real consume 6 llamadas de mi cuota y ejecútala solo cuando te diga que sí.
+5. Ayúdame a elegir una tarea pequeña que yo haga y que no incluya datos de clientes. Créala en tarefas/ con la respuesta correcta que yo verifique.
+Usa --lang es en todos los comandos. No apliques ninguna corrección sin mi aprobación y nunca publiques mis archivos.</pre></div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3"><div class="bloco"><h3>¿Solo quieres entenderlo sin instalar nada?</h3><p class="mut">Haz la <a href="#teste">prueba de 7 preguntas</a> aquí mismo.</p></div><div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">No hay instalador. El repositorio, es decir, la carpeta pública del proyecto, está en <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">github.com/inematds/declaude</a>.</p></div><div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/declaude/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Si quieres armarlo desde cero, consulta la <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">guía de implementación</a>.</p></div></div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap"><p class="kicker">Videos</p><h2>Conoce el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+<section id="prova"><div class="wrap"><p class="kicker">Medido</p><h2>Qué probamos el 24 de diciembre de 2026</h2><div class="numeros">
+<div class="numero"><b>5 de 5</b><span>misiones reales con Claude y Codex superaron los 7 niveles: cuatro en portugués y una en inglés.</span></div>
+<div class="numero"><b>10 de 10</b><span>respuestas correctas en la primera ronda: 5 de Claude y 5 de Codex, en la misma tarea breve.</span></div>
+<div class="numero"><b>5 de 5</b><span>errores puestos a propósito que Codex detectó. También aprobó las 5 listas correctas. No se evaluó a Claude como revisor.</span></div>
+<div class="numero"><b>18 de 18</b><span>pruebas automáticas superadas, incluida la que verifica que el revisor falle si aprueba todo.</span></div></div>
+<p class="sub" style="font-size:.93rem">La tarea es fácil y la muestra es pequeña. El resultado muestra que el intercambio funciona. Para saber cuál IA es mejor harían falta más pruebas. Sobre la regla de diciembre, consulta la <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">publicación de Anthropic del 18 de diciembre</a> y el <a href="https://www.anthropic.com/news/claude-opus-5-6" target="_blank" rel="noopener">anuncio de Opus 5.6 del 21 de diciembre</a> (en inglés).</p></div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col"><p class="kicker">Preguntas</p><h2>Preguntas antes de empezar</h2><div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. La prueba funciona en esta página. Para la misión, tu IA instala el kit y lo ejecuta solo con tu permiso.</p></details>
+<details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. La misión real consume parte de la cuota de los planes que ya tienes. El modo simulado no consume cuota.</p></details>
+<details><summary>¿Tiene relación con otros proyectos llamados Declaude?</summary><p>No. Hay otros proyectos con ese nombre. Algunos sirven para dejar de usar Claude. Este es de INEMA y mantiene a Claude como una de las opciones. Tampoco tiene relación con Anthropic ni con OpenAI.</p></details>
+<details><summary>¿Se envían mis archivos a las IA?</summary><p>Se envía lo que incluyas en la tarea: la instrucción y los datos. Durante la revisión y la corrección, la respuesta de una IA también se envía a la otra. Por eso, empieza sin datos de clientes.</p></details>
+<details><summary>¿Puedo usar otra IA?</summary><p>Sí, si tiene un programa que reciba texto y devuelva texto. Agrega una línea a la lista de IA. Solo medimos el desempeño de Claude y Codex.</p></details>
+<details><summary>¿Necesito llegar al nivel 7?</summary><p>No. El nivel 1 ya evita la peor pérdida. Pasa al siguiente nivel cuando lo necesites.</p></details>
+</div></div></div></section>
+
+<section class="fecho"><div class="wrap"><h2>Si tu IA deja de funcionar mañana, ¿qué sigue funcionando?</h2><p>Declaude es gratis en inema.club, directo en internet.</p><div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">El kit en GitHub</a> · <a href="https://github.com/inematds/declaude/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (guía paso a paso)</a> · <a href="https://inematds.github.io/roadmap2027/guia/es/" target="_blank" rel="noopener">Hoja de ruta 2027</a></p></div></section>
+<script>
+(function(){var q=[].slice.call(document.querySelectorAll('#teste [data-q]')),r=[].slice.call(document.querySelectorAll('#teste [data-res]'));
+function v(){var n=0;while(n<q.length&&q[n].checked)n++;r.forEach(function(p){p.hidden=+p.dataset.res!==n})}q.forEach(function(c){c.addEventListener('change',v)});v()})();
+</script>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Declaude · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/declaude" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='declaude-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

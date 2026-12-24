@@ -1,0 +1,89 @@
+{
+  "data": "2026-12-24T01:22:29",
+  "simulado": false,
+  "tarefa": "shop",
+  "motores": [
+    "claude",
+    "codex"
+  ],
+  "derrubado": "claude",
+  "niveis": {
+    "N1": {
+      "provado": true,
+      "frase": "request, data and answers are in files of yours: minha-ia/<data>"
+    },
+    "N2": {
+      "provado": true,
+      "frase": "the same command called 2 engines; nothing changed for you"
+    },
+    "N3": {
+      "provado": true,
+      "frase": "2 of 2 engines got the same task right"
+    },
+    "N4": {
+      "provado": true,
+      "frase": "all of them read the same instructions, in your pedido.md file"
+    },
+    "N5": {
+      "provado": true,
+      "frase": "claude stopped; codex took over and delivered correctly"
+    },
+    "N6": {
+      "provado": true,
+      "frase": "codex checked claude's work: approved the right one and caught the planted error"
+    },
+    "N7": {
+      "provado": true,
+      "frase": "fix tested and saved in proposta.json; nothing was applied without your yes"
+    }
+  },
+  "chamadas": [
+    {
+      "etapa": "tarefa",
+      "motor": "claude",
+      "segundos": 3.9,
+      "erro": "",
+      "simulado": false
+    },
+    {
+      "etapa": "tarefa",
+      "motor": "codex",
+      "segundos": 8.3,
+      "erro": "",
+      "simulado": false
+    },
+    {
+      "etapa": "fila",
+      "motor": "claude",
+      "erro": "derrubado de propósito"
+    },
+    {
+      "etapa": "fila",
+      "motor": "codex",
+      "segundos": 6.9,
+      "erro": "",
+      "simulado": false
+    },
+    {
+      "etapa": "revisar-certo",
+      "motor": "codex",
+      "segundos": 6.0,
+      "erro": "",
+      "simulado": false
+    },
+    {
+      "etapa": "revisar-erro",
+      "motor": "codex",
+      "segundos": 6.9,
+      "erro": "",
+      "simulado": false
+    },
+    {
+      "etapa": "consertar",
+      "motor": "codex",
+      "segundos": 6.4,
+      "erro": "",
+      "simulado": false
+    }
+  ]
+}

@@ -136,7 +136,9 @@ class Comandos(unittest.TestCase):
                 self.assertEqual(cod, 0, out)
                 self.assertIn(frase, out)
                 self.assertNotRegex(out, "Provado nesta|Proven in|Probado en")
-                self.assertTrue(json.loads(Path(tmp, "m", "relatorio.json").read_text(encoding="utf-8"))["simulado"])
+                rel = json.loads(Path(tmp, "m", "relatorio.json").read_text(encoding="utf-8"))
+                self.assertTrue(rel["simulado"])
+                self.assertFalse(any(n["provado"] for n in rel["niveis"].values()))
 
     def test_nao_escreve_por_cima(self):
         with tempfile.TemporaryDirectory() as tmp:

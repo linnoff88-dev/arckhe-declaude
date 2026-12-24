@@ -22,7 +22,7 @@
  {"id":"N5",
   "nome":{"pt":"Orquestração independente","en":"Independent orchestration","es":"Orquestación independiente"},
   "pergunta":{"pt":"Quando uma IA para no meio, o trabalho passa sozinho para outra, sem você refazer o pedido?","en":"When one AI stops halfway, does the work move to another on its own, without you asking again?","es":"Cuando una IA se detiene a mitad, ¿el trabajo pasa solo a otra, sin que repitas el pedido?"},
-  "passo":{"pt":"Rode missao com --derrubar e veja a segunda IA assumir.","en":"Run missao with --derrubar and watch the second AI take over.","es":"Ejecuta missao con --derrubar y mira cómo la segunda IA toma el relevo."},
+  "passo":{"pt":"Rode missao --derrubar codex e veja a segunda IA assumir.","en":"Run missao --derrubar codex and watch the second AI take over.","es":"Ejecuta missao --derrubar codex y mira cómo la segunda IA toma el relevo."},
   "kits":["ia-com-rota-reserva","painel-agentes"]},
  {"id":"N6",
   "nome":{"pt":"Auditoria independente","en":"Independent auditing","es":"Auditoría independiente"},
@@ -32,6 +32,6 @@
  {"id":"N7",
   "nome":{"pt":"Autocorreção supervisionada","en":"Supervised self-correction","es":"Autocorrección supervisada"},
   "pergunta":{"pt":"Quando aparece um erro, o sistema propõe o conserto, testa e espera o seu sim antes de aplicar?","en":"When an error shows up, does the system propose the fix, test it and wait for your yes before applying it?","es":"Cuando aparece un error, ¿el sistema propone la corrección, la prueba y espera tu sí antes de aplicarla?"},
-  "passo":{"pt":"Transforme um erro que se repete numa trava, com o seu sim.","en":"Turn an error that keeps coming back into a guard, with your yes.","es":"Convierte un error que se repite en una barrera, con tu sí."},
+  "passo":{"pt":"Escolha um erro que se repete e crie uma conferência que barre ele antes de sair, com o seu sim.","en":"Pick an error that keeps coming back and create a check that stops it before it goes out, with your yes.","es":"Elige un error que se repite y crea una revisión que lo frene antes de salir, con tu sí."},
   "kits":["agente-que-aprende","loop-r"]}
 ]

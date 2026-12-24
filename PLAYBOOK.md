@@ -24,7 +24,7 @@ flowchart TD
 
 - Python 3.9 ou mais novo. Testado em Linux com Python 3.12, em 24/12/2026.
 - Claude Code e Codex instalados e com login. Cada um pede o plano da própria empresa: confira o preço no site dela.
-- Sem as duas IAs, você constrói tudo e testa com motores de mentira. Só o passo 5 fica de fora.
+- Sem as duas IAs, dá para ir até o passo 4: no passo 3, copie o `declaude.py` do repositório em vez de pedir para a IA; no passo 4, copie o arquivo de testes. Os testes usam motores de mentira e não chamam IA. Só o passo 5 fica de fora.
 
 ## A árvore final
 
@@ -70,7 +70,7 @@ Crie `motores.json`. Cada IA é um comando que lê o pedido da entrada padrão e
 
 `remover_env` tira as chaves de API do ambiente, para o teste usar a assinatura. A versão do repositório tira mais algumas.
 
-Conferência: `echo "Responda só: ok" | claude -p --safe-mode --tools ""` → `ok`
+Conferência: `python3 -m json.tool motores.json` mostra o arquivo sem erro. Se você tem o Claude Code: `echo "Responda só: ok" | claude -p --safe-mode --tools ""` → `ok`
 
 ## Passo 3: o programa (🤖 Claude Code ou Codex)
 
@@ -85,11 +85,12 @@ Crie declaude.py só com a biblioteca padrão do Python 3.9, com os comandos niv
 - N5: pule a primeira IA da fila (ou a de --derrubar) e passe o pedido à próxima.
 - N6: uma IA diferente do autor confere duas listas, a certa e uma com erro plantado. Só vale se aprovar a certa e reprovar a errada.
 - N7: a IA propõe o conserto, o programa compara com o gabarito e grava proposta.json. Só grava resultado-final.json depois do meu sim.
-- --simulado usa respostas prontas e avisa isso na tela e no relatório.
+- --simulado usa respostas prontas, avisa isso na tela e grava provado = false no relatório.
+- No fim, grave relatorio.json com os 7 níveis e as chamadas. Aceite também --tarefa, --saida, --motores, --limite (segundos por chamada) e --lang pt, en ou es.
 Nunca escreva por cima de uma pasta que já existe.
 ```
 
-Compare com o [`declaude.py`](declaude.py) do repositório.
+Compare com o [`declaude.py`](declaude.py) do repositório. Sem IA para construir, copie esse arquivo.
 
 Conferência: `python3 declaude.py missao --simulado` → `Caminho simulado: 7 de 7 níveis percorridos, nenhum provado`
 

@@ -313,7 +313,7 @@ def missao(pasta, tarefa, motores, lang, derrubar=None, simulado=False, limite=1
     (pasta / "relatorio.json").write_text(json.dumps(
         {"data": datetime.datetime.now().isoformat(timespec="seconds"), "simulado": simulado, "tarefa": tarefa.name,
          "motores": list(motores), "derrubado": caiu,
-         "niveis": {k: {"provado": v[0], "frase": v[1]} for k, v in sorted(res.items())}, "chamadas": registro},
+         "niveis": {k: {"percorrido": v[0], "provado": v[0] and not simulado, "frase": v[1]} for k, v in sorted(res.items())}, "chamadas": registro},
         ensure_ascii=False, indent=2), encoding="utf-8")
     return dict(sorted(res.items()))
 

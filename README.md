@@ -6,7 +6,7 @@
 
 ## O que é
 
-Preço, regra e conta de IA mudam sem pedir a sua opinião. O Declaude é um kit gratuito para quem trabalha com IA todo dia e hoje depende de uma empresa só. Ele mostra em qual de 7 níveis você está preso e roda uma tarefa pequena com duas IAs, derrubando uma no meio, para provar que a outra assume. Não é para largar o Claude: é para usar o melhor de cada IA sem depender de nenhuma. Precisa de Python 3.9 ou mais novo; a missão real precisa do Claude Code e do Codex com login.
+Preço, regra e conta de IA mudam sem pedir a sua opinião. O Declaude é um kit gratuito para quem trabalha com IA todo dia e hoje depende de uma empresa só. Ele mostra em qual dos 7 níveis você está preso e roda uma tarefa pequena com duas IAs, simulando a queda de uma, para provar que a outra assume. Não é para largar o Claude: é para usar o melhor de cada IA sem depender de nenhuma. Precisa de Python 3.9 ou mais novo; a missão real precisa do Claude Code e do Codex com login.
 
 ## 📖 Guia de uso
 
@@ -43,6 +43,7 @@ Este kit serve para o seu trabalho continuar quando você trocar de IA, por esco
 - **[Lista de IAs](motores.json)**: onde você liga, desliga e muda a ordem.
 - **[Manifesto](MANIFESTO.md)**: o texto que deu origem ao projeto.
 - **[Playbook](PLAYBOOK.md)**: como construir o programa do zero.
+- **[Relatórios das nossas missões](medicoes/)**: as cinco rodadas reais, chamada por chamada.
 - **[18 testes](testes/)**: conferem se o programa funciona no seu computador.
 
 ## Os 7 níveis e os kits que ajudam
@@ -86,11 +87,11 @@ Todos aceitam `--lang en` e `--lang es`. A missão grava tudo em `minha-ia/<data
 
 **A sua tarefa:** crie `tarefas/<nome>/` com `pedido.md` (as instruções), `entrada.txt` (os dados) e `gabarito.json` (a resposta certa, com pelo menos um número). Rode `python3 declaude.py missao --tarefa <nome>`. A resposta da IA precisa ser igual ao gabarito, então sirva-se de tarefas com resultado exato.
 
-**Segurança:** cada IA roda numa pasta temporária vazia. O Claude é chamado sem ferramentas; o Codex, em modo só leitura (que limita a escrita, não a leitura do disco). O programa tira do ambiente as chaves de API listadas em `motores.json`, para usar o login da assinatura. O pedido e os dados da tarefa vão para as empresas dessas IAs: não use dado de cliente sem conferir o contrato.
+**Segurança:** cada IA roda numa pasta temporária vazia. O Claude é chamado sem ferramentas; o Codex, em modo só leitura (que limita a escrita, não a leitura do disco). O programa tira do ambiente as chaves de API listadas em `motores.json`, para usar o login da assinatura. O pedido, os dados e as respostas da tarefa vão para as empresas dessas IAs: não use dado de cliente sem conferir o contrato.
 
 ## O que foi medido
 
-Em 24/12/2026, 5 missões reais (4 em português, 1 em inglês) com Claude Code 2.1.358 e Codex CLI 0.179.0, pela assinatura: as 5 provaram os 7 níveis. Foram 30 chamadas, de 3,3 a 9,0 segundos cada. O Codex foi o conferente nas 5; o Claude nesse papel não foi medido. É uma tarefa fácil e a amostra é pequena: mostra que a troca funciona, não qual IA é melhor.
+Em 24/12/2026, 5 missões reais (4 em português, 1 em inglês) com Claude Code 2.1.358 e Codex CLI 0.179.0, pela assinatura: as 5 provaram os 7 níveis. Foram 30 chamadas, de 3,3 a 9,0 segundos cada. O Codex foi o conferente nas 5; o Claude nesse papel não foi medido. Os cinco relatórios estão em [`medicoes/`](medicoes/). É uma tarefa fácil e a amostra é pequena: mostra que a troca funciona, não qual IA é melhor.
 
 ## O processo, do início ao fim
 
