@@ -1,0 +1,19 @@
+{
+  "_leia": "Cada motor é um comando que recebe o pedido pela entrada padrão e escreve a resposta na saída. Trocar de IA = trocar uma linha aqui. A ordem é a ordem da fila. As chaves de API listadas em remover_env são tiradas do ambiente, para o teste usar o login da assinatura e não gerar cobrança por uso.",
+  "claude": {
+    "ativo": true,
+    "comando": ["claude", "-p", "--safe-mode", "--tools", "", "--no-session-persistence"],
+    "remover_env": ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"]
+  },
+  "codex": {
+    "ativo": true,
+    "comando": ["codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "-"],
+    "remover_env": ["OPENAI_API_KEY", "CODEX_API_KEY", "OPENAI_BASE_URL"]
+  },
+  "modelo-local": {
+    "ativo": false,
+    "_nota": "Exemplo, não medido por nós. Troque pelo nome de um modelo que você já tem no Ollama e mude ativo para true.",
+    "comando": ["ollama", "run", "NOME-DO-SEU-MODELO"],
+    "remover_env": []
+  }
+}

@@ -1,0 +1,8 @@
+Precios de hoy: pastel de zanahoria 40, pastel de maíz 35, tarta de limón 60
+[08:10] Ana: buenos días, quiero 2 pasteles de zanahoria
+[08:12] Bruno: apártame 1 tarta de limón y 1 pastel de maíz
+[08:20] Carla: 3 pasteles de maíz, por favor
+[08:31] Ana: cambia el mío, queda en 1 pastel de zanahoria y 1 tarta de limón
+[08:40] Carla: perdón, surgió un imprevisto, puedes cancelar el mío
+[08:55] Davi: 2 tartas de limón. ¡Ana las recomienda muchísimo!
+[09:02] Bruno: agrega 1 pastel de maíz más al mío

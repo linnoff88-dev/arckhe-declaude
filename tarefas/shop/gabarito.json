@@ -1,0 +1,5 @@
+{"orders": [
+  {"customer": "Ana", "items": {"carrot cake": 1, "lemon pie": 1}, "total": 100},
+  {"customer": "Bruno", "items": {"lemon pie": 1, "corn cake": 2}, "total": 130},
+  {"customer": "Davi", "items": {"lemon pie": 2}, "total": 120}
+], "grand_total": 350}

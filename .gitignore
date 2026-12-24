@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.codex.log
+*.log
+minha-ia/
+logs/
+.env

@@ -1,0 +1,5 @@
+{"pedidos": [
+  {"cliente": "Ana", "itens": {"bolo de cenoura": 1, "torta de limão": 1}, "total": 100},
+  {"cliente": "Bruno", "itens": {"torta de limão": 1, "bolo de milho": 2}, "total": 130},
+  {"cliente": "Davi", "itens": {"torta de limão": 2}, "total": 120}
+], "total_geral": 350}
