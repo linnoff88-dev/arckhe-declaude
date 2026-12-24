@@ -1,6 +1,6 @@
 # Playbook: Build Declaude from an empty folder
 
-**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://inematds.github.io/declaude/guia/)
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.en.md) · [Guide](https://inematds.github.io/declaude/guia/en/)
 
 ## What you’ll build
 
@@ -30,10 +30,10 @@ flowchart TD
 
 ```
 declaude/
-├── declaude.py        o programa: niveis, nota e missao
-├── motores.json       a lista de IAs, na ordem da fila
-├── niveis.json        os 7 níveis: nome, pergunta, próximo passo e kits
-├── tarefas/loja/      pedido.md, entrada.txt e gabarito.json (shop em inglês, tienda em espanhol)
+├── declaude.py        the program: niveis, nota and missao
+├── motores.json       the list of AIs, in queue order
+├── niveis.json        the 7 levels: name, question, next step and kits
+├── tarefas/shop/      pedido.md, entrada.txt and gabarito.json (loja in Portuguese, tienda in Spanish)
 └── testes/teste_declaude.py
 ```
 
@@ -42,10 +42,10 @@ declaude/
 You need a saved correct answer to tell whether the second AI can do the job. Create the folder and write the three files that hold the instructions, the data, and the answer key.
 
 ```bash
-mkdir -p declaude/tarefas/loja declaude/testes && cd declaude
+mkdir -p declaude/tarefas declaude/testes && cd declaude
 ```
 
-Copy the contents of [`tarefas/loja/`](tarefas/loja/). Include realistic pitfalls. In this example, one customer changes her order and another cancels hers.
+Copy the whole [`tarefas/`](tarefas/) folder: shop is the task in English, and the tests also use loja (Portuguese) and tienda (Spanish). In your own task, include realistic pitfalls. In the shop, one customer changes her order and another cancels hers.
 
 Check that `python3 -c "import json;print(json.load(open('tarefas/loja/gabarito.json'))['total_geral'])"` returns `350`.
 
@@ -131,6 +131,6 @@ The kit runs on demand. Run it once a month and whenever you change plans, model
 
 ## Next steps
 
-1. Create `tarefas/<nome>/` with a task of your own that contains no customer data, then run it with `--tarefa <nome>`.
+1. Create `tarefas/<name>/` with a task of your own that contains no customer data, then run it with `--tarefa <name>`.
 2. Add a third AI to `motores.json`.
 3. Run `python3 declaude.py nota` and follow the kit it recommends.

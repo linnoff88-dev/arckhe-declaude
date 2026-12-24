@@ -42,10 +42,10 @@ declaude/
 Sem resposta certa guardada, não dá para saber se a segunda IA serve. Crie a pasta e escreva os três arquivos: as instruções, os dados e o gabarito.
 
 ```bash
-mkdir -p declaude/tarefas/loja declaude/testes && cd declaude
+mkdir -p declaude/tarefas declaude/testes && cd declaude
 ```
 
-Copie o conteúdo de [`tarefas/loja/`](tarefas/loja/). Ponha armadilhas de verdade: lá, uma cliente troca o pedido e outra cancela.
+Copie a pasta [`tarefas/`](tarefas/) inteira: a loja é a tarefa em português, e os testes também usam a shop (inglês) e a tienda (espanhol). Na sua tarefa, ponha armadilhas de verdade: na loja, uma cliente troca o pedido e outra cancela.
 
 Conferência: `python3 -c "import json;print(json.load(open('tarefas/loja/gabarito.json'))['total_geral'])"` → `350`
 

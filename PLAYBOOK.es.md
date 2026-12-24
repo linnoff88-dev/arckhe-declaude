@@ -1,6 +1,6 @@
 # Playbook: construye Declaude desde una carpeta vacía
 
-**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.md) · [Guia](https://inematds.github.io/declaude/guia/)
+**🇧🇷 [Português](PLAYBOOK.md) · 🇺🇸 [English](PLAYBOOK.en.md) · 🇪🇸 [Español](PLAYBOOK.es.md)** · [README](README.es.md) · [Guía](https://inematds.github.io/declaude/guia/es/)
 
 ## Lo que vas a construir
 
@@ -30,10 +30,10 @@ flowchart TD
 
 ```
 declaude/
-├── declaude.py        o programa: niveis, nota e missao
-├── motores.json       a lista de IAs, na ordem da fila
-├── niveis.json        os 7 níveis: nome, pergunta, próximo passo e kits
-├── tarefas/loja/      pedido.md, entrada.txt e gabarito.json (shop em inglês, tienda em espanhol)
+├── declaude.py        el programa: niveis, nota y missao
+├── motores.json       la lista de IA, en el orden de la fila
+├── niveis.json        los 7 niveles: nombre, pregunta, próximo paso y kits
+├── tarefas/tienda/    pedido.md, entrada.txt y gabarito.json (loja en portugués, shop en inglés)
 └── testes/teste_declaude.py
 ```
 
@@ -42,10 +42,10 @@ declaude/
 Para saber si la segunda IA sirve, necesitas guardar una respuesta correcta. Crea la carpeta y escribe los tres archivos con las instrucciones, los datos y la respuesta esperada.
 
 ```bash
-mkdir -p declaude/tarefas/loja declaude/testes && cd declaude
+mkdir -p declaude/tarefas declaude/testes && cd declaude
 ```
 
-Copia el contenido de [`tarefas/loja/`](tarefas/loja/). Incluye casos que puedan provocar errores. En el ejemplo, una clienta cambia su pedido y otra lo cancela.
+Copia la carpeta [`tarefas/`](tarefas/) completa: tienda es la tarea en español, y las pruebas también usan loja (portugués) y shop (inglés). En tu tarea, incluye casos que puedan provocar errores. En la tienda, una clienta cambia su pedido y otra lo cancela.
 
 Comprobación: `python3 -c "import json;print(json.load(open('tarefas/loja/gabarito.json'))['total_geral'])"` → `350`
 
@@ -70,7 +70,7 @@ Crea `motores.json`. Cada IA se ejecuta mediante un comando que lee la solicitud
 
 `remover_env` elimina las claves de API del entorno para que la prueba use la suscripción. La versión del repositorio elimina algunas más.
 
-Comprobación: `python3 -m json.tool motores.json` muestra el archivo sin errores. Si tienes Claude Code, ejecuta `echo "Responda só: ok" | claude -p --safe-mode --tools ""` → `ok`
+Comprobación: `python3 -m json.tool motores.json` muestra el archivo sin errores. Si tienes Claude Code, ejecuta `echo "Responde solo: ok" | claude -p --safe-mode --tools ""` → `ok`
 
 ## Paso 3: el programa (🤖 Claude Code o Codex)
 
@@ -131,6 +131,6 @@ El kit solo se ejecuta cuando lo llamas. Repite la misión una vez al mes y cada
 
 ## Próximos pasos
 
-1. Crea `tarefas/<nome>/` con una tarea propia que no incluya datos de clientes y ejecútala con `--tarefa <nome>`.
+1. Crea `tarefas/<nombre>/` con una tarea propia que no incluya datos de clientes y ejecútala con `--tarefa <nombre>`.
 2. Añade una tercera IA en `motores.json`.
 3. Ejecuta `python3 declaude.py nota` y sigue el kit que te indique.
